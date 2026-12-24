@@ -442,5 +442,26 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){paintTime
 render();dockDraw();
 }
 </script>
+<script>
+/* Beim Öffnen und beim Zurückkehren prüfen, ob es eine neuere Version gibt. Haken und Timer bleiben erhalten. */
+{
+const VERSION='dba2f49414';let start=true,busy=false;
+const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
+if(new URLSearchParams(location.search).has('v'))history.replaceState(null,'',location.pathname+location.hash);
+const y=mem('wk.y');if(y){mem('wk.y',null);requestAnimationFrame(()=>scrollTo(0,+y))}
+const timerLaeuft=()=>{try{return JSON.parse(localStorage.getItem('wk.timer')||'[]').length>0}catch{return false}};
+async function pruefen(){
+ if(busy)return;busy=true;const frisch=start;start=false;
+ try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});
+  if(r.ok){const {v}=await r.json();
+   if(v===VERSION)mem('wk.neu',null);
+   if(v&&v!==VERSION&&mem('wk.neu')!==v&&(frisch||!timerLaeuft())){mem('wk.neu',v);mem('wk.y',String(scrollY));location.replace(location.pathname+'?v='+v+location.hash);return}}
+ }catch{}
+ busy=false}
+pruefen();
+addEventListener('pageshow',e=>{if(e.persisted)pruefen()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pruefen()});
+}
+</script>
 </body>
 </html>
