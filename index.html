@@ -2,14 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Tabarellis Weihnachtsküche</title>
+<title>Tabarellis Weihnachtsfeier 2026</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#a91d2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Weihnachtsküche">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Tabarellis Weihnachtsfeier 2026">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -154,15 +155,25 @@ ul,ol{list-style:none;margin:0;padding:0}
 .run-t.end button{background:#fff;color:var(--red)}
 @keyframes ring{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
 
-/* Menü */
-.menu{min-height:100vh;min-height:100dvh;color:#fff;padding:22px clamp(16px,5vw,72px) 60px}
-.menu h1{font-size:clamp(34px,4.6vw,54px)}
-.menu h2{font-size:25px;margin:30px 0 6px;color:var(--pink)}
-.menu .g{columns:2;column-gap:48px}
-.menu li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff30;break-inside:avoid}
-.menu li b{display:block;line-height:1.25;font-size:18px}.menu li small{font-size:15px;color:#ffdcd8;line-height:1.3;display:block}
-.menu li em{font-style:normal;font-weight:700;white-space:nowrap}
-.menu .kugel{--k:42px;margin-top:4px}
+/* Menükarte */
+.menu{min-height:100vh;min-height:100dvh;padding:clamp(20px,4vh,44px) clamp(76px,7vw,96px);display:grid;align-items:center;position:relative;color:var(--ink)}
+.menu>.back{position:absolute;left:18px;top:20px;color:#fff;z-index:5}
+.karte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);width:100%;max-width:1080px;margin:auto;border-radius:6px;box-shadow:0 22px 50px #4a0a14a0;min-height:min(720px,86vh);animation:in .6s var(--spring)}
+.deckel{position:relative;overflow:hidden;background:var(--fir);color:#fff;border-radius:6px 0 0 6px;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 22px 40px;box-shadow:inset -14px 0 16px -12px #0007}
+.deckel .garland{height:120px}
+.deckel .cap{font-size:clamp(25px,2.7vw,32px);line-height:1.12;margin-top:auto;padding-top:30px}
+.deckel p:last-child{margin-top:12px;color:#cfe5d9}
+.mk{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:swing 3.4s ease-out 1}
+.mk i{width:2px;height:clamp(130px,24vh,190px);background:#f7d9b0}
+.mk .ball{width:min(23vw,230px);background:var(--red);color:#fff}.mk h1{font-size:clamp(38px,4.6vw,54px)}
+.blatt{background:#fff;border-radius:0 6px 6px 0;padding:clamp(24px,4vh,40px) clamp(18px,3.4vw,44px);text-align:center;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.blatt h2{font-size:30px;color:var(--red)}.blatt small{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.blatt ul{margin-top:14px;display:grid;gap:15px 24px}.blatt .g{grid-template-columns:1fr 1fr}
+.blatt .g li:last-child:nth-child(odd){grid-column:1/-1}
+.blatt li b{display:block;font:400 20px/1.15 Caprasimo,Georgia,serif;color:var(--fir)}
+.blatt li span{display:block;font-size:16px;line-height:1.3;margin-top:3px;text-wrap:balance}
+.blatt em{font-style:normal;white-space:nowrap}
+.zweig{width:120px;height:26px;margin:2px auto}
 
 @media(min-width:960px) and (max-width:1120px){.track{gap:7px}.moment{flex-basis:78px;padding-inline:2px}.moment .at{font-size:14px}.moment b{font-size:14px}.team{padding-inline:12px}.team li{font-size:15px;gap:7px}.team .cap{font-size:25px}}
 @media(max-width:959px){.moment .at{flex:none}
@@ -175,10 +186,10 @@ ul,ol{list-style:none;margin:0;padding:0}
  .moment{flex:none;flex-direction:row;padding:10px 18px;text-align:start;gap:14px}.moment .at{margin:0}.moment svg{margin:0 0 0 auto;width:28px;height:28px}.moment b{font-size:17px}
  .work{grid-template-columns:1fr;grid-template-rows:auto 1fr}
  .rail{position:static;height:auto;padding:16px 18px 14px;gap:10px}.rail .foot{margin:0}
- .menu .g{columns:1}
+ .menu{padding:78px 16px 40px}.karte{grid-template-columns:1fr;max-width:640px}.deckel{border-radius:6px 6px 0 0;box-shadow:none;padding-bottom:28px}.mk i{height:105px}.mk .ball{width:170px}.blatt{border-radius:0 0 6px 6px;padding-block:32px}
 }
 @media(max-width:1000px){.cols{grid-template-columns:1fr;gap:20px}}
-@media(max-width:560px){.head{gap:12px;padding:16px 12px}.head .kugel{--k:42px}.head h3{font-size:20px}.cols{padding:16px}.factor{padding:12px 16px;gap:12px}.factor .cap{font-size:25px}.next,.hint{margin-inline:16px}.list{padding-inline:12px}}
+@media(max-width:560px){.blatt .g{grid-template-columns:1fr}.head{gap:12px;padding:16px 12px}.head .kugel{--k:42px}.head h3{font-size:20px}.cols{padding:16px}.factor{padding:12px 16px;gap:12px}.factor .cap{font-size:25px}.next,.hint{margin-inline:16px}.list{padding-inline:12px}}
 @media(max-height:560px) and (min-width:600px){.home{grid-template-columns:5fr 7fr;grid-template-rows:none}.hangs{order:0}.garland{height:100px}.ball{width:min(27vw,58vh)}.ball .cap{font-size:7vw}.ball span{font-size:14px}.home .txt{align-self:end;padding-bottom:24px}.home h1{font-size:34px}.home .txt p{margin:8px 0 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -249,14 +260,14 @@ const VIEWS={
    h:'Die Buchmenge ist für 8 Personen. Für 8 Erwachsene und 1 Kind also etwas kleinere Portionen schöpfen.',
    st:[['Suppe bei mittlerer Hitze langsam erwärmen und öfter rühren. *Heiß machen, aber nicht kochen lassen*, sonst verliert sie das Grün.',{at:'13:40'}],['Feta in 1 bis 2 cm große Stücke bröckeln, *1 TL Zitronenschale* abreiben.'],['Abschmecken, wenn nötig nachsalzen.'],['Auf 9 Schalen verteilen. Feta, Zitronenschale, eine kräftige Prise Pfeffer und etwas Olivenöl darüber.'],['Servieren.',{at:'14:00'}]]}
  ]},
- 'team-b':{back:'feier',c:'#2c7a55',t:'Team B',who:'Carola und HP',at:'14:15',done:['Team B ist fertig','Zeit für Pause und Bescherung. Ca. 15:45 macht Team C weiter.'],
+ 'team-b':{back:'feier',c:'#2c7a55',t:'Team B',who:'Carola und HP',at:'14:15',done:['Team B ist fertig','Zeit für die Bescherung. Ca. 16:45 macht Team C weiter.'],
   notes:[['Zu zweit aufteilen','Eine Person macht die Zucchini. Die andere schält Kartoffeln und kümmert sich dann um Hackbällchen und Püree.'],['Vom Vortag','Hackbällchen, Püree und das Topping stehen im Kühlschrank.'],['Übergabe','Ofen aus. Kartoffeln offen stehen lassen. Während der Bescherung auch den Herd ausschalten.']],
   cards:[
   {id:'b-zucch',d:2,s:'Füllung machen, füllen und backen',g:['Ofen','Herd'],
    i:['*4 große* Zucchini (ca. 1 kg)','*1* Knoblauchzehe, zerdrückt','*2 große* Eier, verquirlt','*80 g* Parmesan, gerieben','*2 Scheiben* Sauerteigbrot mit Kruste (80 g)','*200 g* Kirschtomaten','*2 große* Bio-Zitronen (4 TL Schale, 2 EL Saft)','*8 EL* fein gehackter Oregano (10 g), plus einige Blätter','*70 g* Pinienkerne','*6 EL* Olivenöl','Salz'],
    e:'Blech, Backpapier, Teelöffel, Sieb, Mixer, 2 Schüsseln, kleine Pfanne',
    h:'Von den 700 g Kirschtomaten nur 200 g nehmen. Die anderen 500 g braucht Team C.',
-   st:[['Ofen sofort auf *230 °C Umluft* vorheizen.',{at:'14:15'}],['Pinienkerne ohne Fett goldbraun rösten. Dabei bleiben, sie verbrennen schnell.'],['Zucchini längs halbieren und mit dem Teelöffel aushöhlen. Etwa *1 cm Rand* stehen lassen.'],['Fruchtfleisch im Sieb kräftig ausdrücken. Es sollen etwa *200 g* übrig bleiben.'],['Brot im Mixer fein zerkleinern.'],['Fruchtfleisch mit Knoblauch, Eiern, Parmesan, Brotbröseln und *½ TL Salz* verrühren.'],['Tomaten vierteln, mit den Händen kräftig zusammendrücken und unterrühren.'],['*4 TL Zitronenschale*, gehackten Oregano und Pinienkerne mischen. *Die Hälfte* in die Füllung, die andere Hälfte für die Salsa aufheben.'],['Zucchinihälften aufs Blech setzen, mit *2 EL Öl* beträufeln, mit *¼ TL Salz* bestreuen und füllen.'],['Backen, bis die Füllung fest und goldbraun ist.',{at:'14:50',t:15}],['Salsa: die aufgehobene Hälfte mit *2 EL Zitronensaft*, *4 EL Öl* und *¼ TL Salz* verrühren.'],['Zucchini abkühlen lassen und den Ofen ausschalten. Die Salsa kommt erst kurz vor dem Dinner drauf.']]},
+   st:[['Ofen sofort auf *230 °C Umluft* vorheizen.',{at:'14:15'}],['Pinienkerne ohne Fett goldbraun rösten. Dabei bleiben, sie verbrennen schnell.'],['Zucchini längs halbieren und mit dem Teelöffel aushöhlen. Etwa *1 cm Rand* stehen lassen.'],['Fruchtfleisch im Sieb kräftig ausdrücken. Es sollen etwa *200 g* übrig bleiben.'],['Brot im Mixer fein zerkleinern.'],['Fruchtfleisch mit Knoblauch, Eiern, Parmesan, Brotbröseln und *½ TL Salz* verrühren.'],['Tomaten vierteln, mit den Händen kräftig zusammendrücken und unterrühren.'],['*4 TL Zitronenschale*, gehackten Oregano und Pinienkerne mischen. *Die Hälfte* in die Füllung, die andere Hälfte für die Salsa aufheben.'],['Zucchinihälften aufs Blech setzen, mit *2 EL Öl* beträufeln, mit *¼ TL Salz* bestreuen und füllen.'],['Backen, bis die Füllung fest und goldbraun ist.',{at:'14:50',t:15}],['Salsa: die aufgehobene Hälfte mit *2 EL Zitronensaft*, *4 EL Öl* und *¼ TL Salz* verrühren.'],['Ofen ausschalten. Zucchini abkühlen lassen, dann vor der Bescherung abgedeckt in den Kühlschrank stellen. Die Salsa getrennt aufheben, sie kommt erst kurz vor dem Dinner drauf.']]},
   {id:'b-kart',d:8,n:'Kartoffeln vorgaren',s:'Schälen, vorgaren und ausdampfen lassen',g:['Herd'],
    i:['*2 kg* mehligkochende Kartoffeln','Salz für das Wasser'],e:'Sehr großer Topf, Sieb, Schäler',
    st:[['Großen Topf mit Salzwasser aufsetzen, Deckel drauf.',{at:'14:15'}],['Kartoffeln schälen und in *5 cm große Stücke* schneiden.'],['Ins kochende Wasser geben und vorgaren.',{t:10}],['Abgießen, gut abtropfen lassen und im Sieb rütteln, bis die Ränder rau sind. Das macht sie später knusprig.'],['Ausdampfen lassen.',{t:10}],['Offen für Team C stehen lassen.']]},
@@ -267,30 +278,30 @@ const VIEWS={
    i:['Fertiges Püree','Fertiges Topping mit Frühlingszwiebeln und Bohnen'],e:'Große flache Platte oder Schale, Folie',
    st:[['Püree durchrühren und abschmecken. Oft fehlt noch etwas Salz oder Zitrone.'],['Auf der Platte verstreichen, außen einen kleinen Rand hochziehen.'],['Abdecken und kalt stellen.'],['Topping aus dem Kühlschrank nehmen, es soll Zimmertemperatur haben. Es kommt erst kurz vor dem Dinner drauf.']]}
  ]},
- 'team-c':{back:'feier',c:'#561224',t:'Team C',who:'Philipp und Simon',at:'15:45',done:['Team C ist fertig','Alles auf den Tisch, ca. 17:00 gibt es Dinner.'],
-  notes:[['Zu zweit aufteilen','Eine Person macht die Kartoffeln und den Lachs im Ofen. Die andere macht Salsa, Joghurt und Tomaten.'],['Ofen','Beides bei 200 °C. Kartoffeln auf Blech 1 ab ca. 16:00, Lachs auf Blech 2 ab ca. 16:40.'],['Vom Vortag','Confit, Schmalz und Butter stehen im Kühlschrank.']],
+ 'team-c':{back:'feier',c:'#561224',t:'Team C',who:'Philipp und Simon',at:'16:45',done:['Team C ist fertig','Alles auf den Tisch, ca. 18:00 gibt es Dinner.'],
+  notes:[['Zu zweit aufteilen','Eine Person macht die Kartoffeln und den Lachs im Ofen. Die andere macht Salsa, Joghurt und Tomaten.'],['Ofen','Beides bei 200 °C. Kartoffeln auf Blech 1 ab ca. 17:00, Lachs auf Blech 2 ab ca. 17:40.'],['Vom Vortag','Confit, Schmalz und Butter stehen im Kühlschrank.']],
   cards:[
   {id:'c-kart',d:8,s:'Fertig rösten, dann das Confit dazu',g:['Ofen','Herd'],
    i:['*2 kg* vorgegarte Kartoffeln von Team B','Schmalz und Knoblauch-Confit vom Vortag','*40 g* feiner Hartweizengrieß','*2 TL* Kümmelsamen','*2 EL* Rosen-Harissa (30 g)','*2 TL* Meersalzflocken'],
    e:'Blech, Backpapier, große Schüssel, kleiner Topf, Mörser',
    h:'Harissa ist scharf. Für das Kind ein paar Kartoffeln vorher ohne Harissa wenden und in eine Ecke vom Blech legen.',
-   st:[['Ofen sofort auf *200 °C Umluft* vorheizen.',{at:'15:45'}],['Kümmel ohne Fett kurz rösten und leicht zerstoßen.'],['Das Schmalz vom Vortag im kleinen Topf schmelzen, es ist im Kühlschrank fest geworden.'],['Kartoffeln in der Schüssel mit Schmalz, Grieß, Kümmel, Harissa und *2 TL Salzflocken* mischen.'],['Auf einem Blech mit Backpapier verteilen und goldbraun rösten. Zwischendurch ein- bis zweimal wenden.',{at:'16:00',t:45}],['Knoblauch-Confit und Kräuter unterheben und 10 bis 15 Minuten weiterrösten, bis alles dunkelbraun und knusprig ist.',{at:'16:45',t:12}],['Probieren, wenn nötig salzen, servieren.']]},
+   st:[['Ofen sofort auf *200 °C Umluft* vorheizen.',{at:'16:45'}],['Kümmel ohne Fett kurz rösten und leicht zerstoßen.'],['Das Schmalz vom Vortag im kleinen Topf schmelzen, es ist im Kühlschrank fest geworden.'],['Kartoffeln in der Schüssel mit Schmalz, Grieß, Kümmel, Harissa und *2 TL Salzflocken* mischen.'],['Auf einem Blech mit Backpapier verteilen und goldbraun rösten. Zwischendurch ein- bis zweimal wenden.',{at:'17:00',t:45}],['Knoblauch-Confit und Kräuter unterheben und 10 bis 15 Minuten weiterrösten, bis alles dunkelbraun und knusprig ist.',{at:'17:45',t:12}],['Probieren, wenn nötig salzen, servieren.']]},
   {id:'c-lachs',d:10,s:'Salsa machen, Lachs im Ofen garen',g:['Herd','Ofen'],
    i:['*1 kg* Lachs am Stück mit Haut','*200 g* Rosinen (statt Korinthen)','*8 Stangen* Staudensellerie (ca. 360 g)','*60 g* Pinienkerne','*80 g* Kapern, plus *4 EL* Lake aus dem Glas','*80 g* große grüne Oliven, entsteint','*½ TL* Safranfäden','*40 g* Petersilie','*1* Bio-Zitrone (2 TL Schale, 2 TL Saft)','*11 EL* Olivenöl','Salz, schwarzer Pfeffer'],
    e:'Blech, Backpapier, große Pfanne, kleine Schüsseln, wenn vorhanden ein Fleischthermometer',
-   st:[['Rosinen grob hacken, mit kochendem Wasser bedecken und quellen lassen.',{at:'15:45',t:20,adj:'Im Buch stehen Korinthen. Die sind kleiner, deshalb hacken wir die Rosinen vorher.'}],['Safran mit *2 EL heißem Wasser* verrühren.'],['Lachs trocken tupfen und mit den Fingern auf Gräten prüfen.'],['Mit der Haut nach unten auf ein Blech mit Backpapier legen. Mit *1 EL Öl*, *⅔ TL Salz* und Pfeffer einreiben. Bis 16:40 zurück in den Kühlschrank.'],['Sellerie und Oliven *1 cm* groß würfeln, Sellerieblätter aufheben. Pinienkerne und Petersilie grob hacken.'],['*10 EL Öl* stark erhitzen. Sellerie und Pinienkerne unter Rühren anbraten, bis die Kerne braun werden. Dabei bleiben.',{t:5}],['Vom Herd nehmen. Kapern mit Lake, Oliven und Safran samt Wasser dazu, leicht salzen.'],['Rosinen gut abtropfen lassen und mit Petersilie, *2 TL Zitronenschale* und *2 TL Saft* unterrühren.'],['Lachs auf dem zweiten Blech bei *200 °C* in den Ofen schieben, 15 bis 20 Minuten.',{at:'16:40',t:15,adj:'Im Buch werden einzelne Filets in der Pfanne gebraten. Für unser großes Stück ist die Ofenzeit ein Richtwert, je nach Dicke.'}],['Garprobe an der dicksten Stelle: Der Fisch lässt sich leicht zerteilen. Mit Thermometer sind es *ca. 55 °C* für saftig, ab 60 °C ist er ganz durch.'],['Auf eine Platte legen, Salsa darüber, mit Sellerieblättern bestreuen.']]},
+   st:[['Rosinen grob hacken, mit kochendem Wasser bedecken und quellen lassen.',{at:'16:45',t:20,adj:'Im Buch stehen Korinthen. Die sind kleiner, deshalb hacken wir die Rosinen vorher.'}],['Safran mit *2 EL heißem Wasser* verrühren.'],['Lachs trocken tupfen und mit den Fingern auf Gräten prüfen.'],['Mit der Haut nach unten auf ein Blech mit Backpapier legen. Mit *1 EL Öl*, *⅔ TL Salz* und Pfeffer einreiben. Bis 17:40 zurück in den Kühlschrank.'],['Sellerie und Oliven *1 cm* groß würfeln, Sellerieblätter aufheben. Pinienkerne und Petersilie grob hacken.'],['*10 EL Öl* stark erhitzen. Sellerie und Pinienkerne unter Rühren anbraten, bis die Kerne braun werden. Dabei bleiben.',{t:5}],['Vom Herd nehmen. Kapern mit Lake, Oliven und Safran samt Wasser dazu, leicht salzen.'],['Rosinen gut abtropfen lassen und mit Petersilie, *2 TL Zitronenschale* und *2 TL Saft* unterrühren.'],['Lachs auf dem zweiten Blech bei *200 °C* in den Ofen schieben, 15 bis 20 Minuten.',{at:'17:40',t:15,adj:'Im Buch werden einzelne Filets in der Pfanne gebraten. Für unser großes Stück ist die Ofenzeit ein Richtwert, je nach Dicke.'}],['Garprobe an der dicksten Stelle: Der Fisch lässt sich leicht zerteilen. Mit Thermometer sind es *ca. 55 °C* für saftig, ab 60 °C ist er ganz durch.'],['Auf eine Platte legen, Salsa darüber, mit Sellerieblättern bestreuen.']]},
   {id:'c-tom',d:4,s:'Joghurt anrühren, Tomaten im Airfryer garen',g:['Airfryer','Kühlschrank'],
    i:['*500 g* Kirschtomaten','*500 g* sehr fester griechischer Joghurt','*4½ EL* Olivenöl','*1 TL* Kreuzkümmelsamen','*¾ TL* Zucker','*5* Knoblauchzehen, in dünnen Scheiben','*5 Zweige* Thymian','*8 Stängel* Oregano','*1* Bio-Zitrone','*1½ TL* Isot Biber (oder ¾ TL Chiliflocken)','Meersalzflocken, schwarzer Pfeffer'],
    e:'Hitzefeste Form, die in den Airfryer passt, weite Schale mit Rand',
-   st:[['Von einer Zitronenhälfte *5 Streifen Schale* dünn abschälen. Von der anderen Hälfte *¾ TL* Schale abreiben.'],['Joghurt mit der abgeriebenen Schale und *knapp ½ TL Salzflocken* verrühren. Bis zuletzt in den Kühlschrank, er soll eiskalt sein.'],['Tomaten in der Form mit Öl, Kreuzkümmel, Zucker, Knoblauch, Thymian, *5 Stängeln Oregano*, Zitronenstreifen, *¾ TL Salzflocken* und Pfeffer mischen.'],['Im Airfryer bei *200 °C* 12 bis 15 Minuten garen, bis die Haut Blasen wirft und oben dunkel wird.',{at:'16:40',t:12,adj:'Im Buch: 20 Minuten im Ofen und 6 bis 8 Minuten Grill. Der Airfryer ist schneller, die Zeit ist ein Richtwert. Ab Minute 10 nachsehen.'}],['Joghurt in der Schale verstreichen und in der Mitte eine Mulde drücken.'],['Heiße Tomaten mit der ganzen Flüssigkeit in die Mulde geben. Blätter der übrigen 3 Oreganostängel und Isot Biber darüber.'],['Sofort mit Brot servieren.']]},
+   st:[['Von einer Zitronenhälfte *5 Streifen Schale* dünn abschälen. Von der anderen Hälfte *¾ TL* Schale abreiben.'],['Joghurt mit der abgeriebenen Schale und *knapp ½ TL Salzflocken* verrühren. Bis zuletzt in den Kühlschrank, er soll eiskalt sein.'],['Tomaten in der Form mit Öl, Kreuzkümmel, Zucker, Knoblauch, Thymian, *5 Stängeln Oregano*, Zitronenstreifen, *¾ TL Salzflocken* und Pfeffer mischen.'],['Im Airfryer bei *200 °C* 12 bis 15 Minuten garen, bis die Haut Blasen wirft und oben dunkel wird.',{at:'17:40',t:12,adj:'Im Buch: 20 Minuten im Ofen und 6 bis 8 Minuten Grill. Der Airfryer ist schneller, die Zeit ist ein Richtwert. Ab Minute 10 nachsehen.'}],['Joghurt in der Schale verstreichen und in der Mitte eine Mulde drücken.'],['Heiße Tomaten mit der ganzen Flüssigkeit in die Mulde geben. Blätter der übrigen 3 Oreganostängel und Isot Biber darüber.'],['Sofort mit Brot servieren.']]},
   {id:'c-hack',d:9,n:'Hackbällchen warm halten',s:'Nach der Bescherung wieder erhitzen',g:['Herd'],
-   st:[['Herd wieder einschalten und die Hackbällchen zugedeckt langsam erhitzen, bis die Sauce blubbert.',{at:'15:45'}],['Auf kleinster Stufe warm halten und ab und zu rühren.']]},
+   st:[['Herd wieder einschalten und die Hackbällchen zugedeckt langsam erhitzen, bis die Sauce blubbert.',{at:'16:45'}],['Auf kleinster Stufe warm halten und ab und zu rühren.']]},
   {id:'c-butter',d:7,s:'Vom Vortag nehmen, mit Brot auf den Tisch',g:['Kühlschrank'],
    i:['Fertige Schwarzknoblauch-Butter','Sauerteigbrot'],
-   st:[['Butter aus dem Kühlschrank nehmen, damit sie streichfähig wird.',{at:'16:15'}],['Brot in Scheiben schneiden.'],['Beides auf den Tisch stellen.']]}
+   st:[['Butter aus dem Kühlschrank nehmen, damit sie streichfähig wird.',{at:'17:15'}],['Brot in Scheiben schneiden.'],['Beides auf den Tisch stellen.'],['Auch die gefüllten Zucchini aus dem Kühlschrank nehmen, damit sie nicht eiskalt sind.',{at:'17:15'}]]}
  ]},
- anrichten:{back:'feier',c:'#f5c9c3',f:'#561224',t:'Anrichten',who:'Team A und Team B helfen mit',at:'16:40',done:['Es ist angerichtet','Frohe Weihnachten, Familie Tabarelli!'],
-  notes:[['Warum dieser Schritt','Diese Gerichte schmecken am besten, wenn sie erst kurz vor dem Essen fertig werden. Team C steht dann noch an Ofen und Airfryer.'],['Dinner','Ca. 17:00 kommt alles gleichzeitig auf den Tisch.']],
+ anrichten:{back:'feier',c:'#f5c9c3',f:'#561224',t:'Anrichten',who:'Team A und Team B helfen mit',at:'17:40',done:['Es ist angerichtet','Frohe Weihnachten, Familie Tabarelli!'],
+  notes:[['Warum dieser Schritt','Diese Gerichte schmecken am besten, wenn sie erst kurz vor dem Essen fertig werden. Team C steht dann noch an Ofen und Airfryer.'],['Dinner','Ca. 18:00 kommt alles gleichzeitig auf den Tisch.']],
   cards:[
   {id:'z-tisch',n:'Tisch decken',s:'Für 8 Erwachsene und 1 Kind',g:[],st:[['Teller, Besteck, Gläser und Servietten für *9* aufdecken.'],['Untersetzer für heiße Formen und Vorlegelöffel für *9 Gerichte* verteilen.'],['Wasser und Getränke auf den Tisch.']]},
   {id:'z-blumen',d:6,s:'Alles mischen',g:[],i:['Gerösteter Blumenkohl','Rohe Blumenkohlraspel (Kühlschrank)','Gehackte Kräuter (Kühlschrank)','Granatapfelkerne und Pistazien','Zitronen-Öl mit Kreuzkümmel'],
@@ -298,7 +309,7 @@ const VIEWS={
   {id:'z-aub',d:3,s:'Auf der Platte schichten',g:[],i:['Geröstete Auberginen','Curry-Joghurt (Kühlschrank)','Zwiebeln mit Mandeln','Kreuzkümmel und Koriander, zerstoßen','60 g Granatapfelkerne','1½ TL Limettenschale'],
    st:[['Auberginenscheiben leicht überlappend auf eine große Platte legen.'],['Erst den Joghurt, dann die Zwiebeln und Mandeln daraufgeben.'],['Mit Kreuzkümmel, Koriander, Granatapfel und Limettenschale bestreuen.']]},
   {id:'z-zucch',d:2,s:'Salsa darauf verteilen',g:[],i:['Gebackene Zucchini (8 Hälften)','Pinienkern-Salsa','Einige Oreganoblätter'],
-   h:'Die Zucchini sind lauwarm bis zimmerwarm gedacht. Wer sie wärmer mag, schiebt sie 5 Minuten in den Ofen, sobald der Lachs draußen ist.',
+   h:'Wer die Zucchini warm mag: ohne Salsa 5 bis 10 Minuten in den Ofen schieben, sobald der Lachs draußen ist.',
    st:[['Zucchini auf eine Platte setzen.'],['Salsa darüberlöffeln, Oreganoblätter darüberstreuen.']]},
   {id:'z-pueree',d:5,s:'Topping in die Mitte',g:[],i:['Püree auf der Platte (Kühlschrank)','Topping mit Frühlingszwiebeln und Bohnen'],
    st:[['Topping in die Mitte vom Püree löffeln.'],['Die Zitronenschale ist nur Deko, sie wird nicht mitgegessen.']]},
@@ -358,20 +369,23 @@ function garland(){
  for(let i=0;i<13;i++){const x=40+i*93,y=52+rnd()*44;out+=`<g fill="#e0404a"><circle cx="${x}" cy="${y}" r="8"/><circle cx="${x+13}" cy="${y+6}" r="7" fill="#c92a37"/></g><circle cx="${x-2}" cy="${y-3}" r="2.200" fill="#fff"/>`}
  return `<svg class="garland" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`}
 
-const home=()=>`<div class="view home">${garland()}<div class="txt"><h1>Tabarellis Weihnachts&shy;küche</h1><p>Welcher Tag ist dran?</p><button class="pill" data-go="menue">${ico(I.book)}Menü und Buchseiten</button></div>
+const home=()=>`<div class="view home">${garland()}<div class="txt"><h1>Tabarellis Weihnachts&shy;küche</h1><p>Welcher Tag ist dran?</p><button class="pill" data-go="menue">${ico(I.book)}Menükarte</button></div>
 <div class="hangs"><button class="hang" style="--s:clamp(96px,17vh,150px)" data-go="vorbereitung"><i></i><div class="ball b25"><div class="cap">25.</div><span>Vorbereitung</span></div></button><button class="hang" style="--s:clamp(130px,31vh,280px)" data-go="feier"><i></i><div class="ball b26"><div class="cap">26.</div><span>Tabarellis Weihnachtsfeier</span></div></button></div></div>`;
 
 const short={1:'Suppe',2:'Zucchini',3:'Auberginen',4:'Kirschtomaten',5:'Püree',6:'Blumenkohl',7:'Butter und Brot',8:'Kartoffeln',9:'Hackbällchen',10:'Lachs',11:'Schokokuchen'};
-function nowTeam(){const d=new Date();if(d.getMonth()!==11||d.getDate()!==26)return'';const m=d.getHours()*60+d.getMinutes();return m<705?'':m<845?'team-a':m<920?'team-b':m<930?'':m<1000?'team-c':m<1080?'anrichten':''}
+function nowTeam(){const d=new Date();if(d.getMonth()!==11||d.getDate()!==26)return'';const m=d.getHours()*60+d.getMinutes();return m<705?'':m<845?'team-a':m<920?'team-b':m<990?'':m<1060?'team-c':m<1140?'anrichten':''}
 function teamCard(id){const v=VIEWS[id],all=v.cards.every(cdone);return `<button class="team" style="--c:${v.c};--f:${v.f||'#fff'};" data-go="${id}">${nowTeam()===id?'<span class="now">Jetzt dran</span>':''}<span class="at">ca. ${v.at}</span><span class="cap">${v.t}</span><b>${id==='anrichten'?'Alle, die Zeit haben':v.who}</b>
 <ul>${v.cards.filter(c=>c.d&&c.id!=='c-hack'&&c.id!=='z-kuchen').map(c=>`<li>${kugel(c.d,cdone(c))}${short[c.d]}</li>`).join('')}</ul><span class="go">${all?'Fertig':'Los geht’s'}${ico(I.go)}</span></button>`}
 const moment=(at,t,i)=>`<div class="moment"><span class="at">${at}</span><b>${t}</b>${ico(I[i],38)}</div>`;
 const party=()=>`<div class="view party">${topbar('',`<div><h1>Tabarellis Weihnachtsfeier</h1><p>Samstag, 26. Dezember. Wählt euer Team.</p></div>`)}
-<div class="track">${teamCard('team-a')}${moment('ca. 14:00','Suppe','bowl')}${teamCard('team-b')}${moment('ca. 15:15','Pause und Besche&shy;rung','gift')}${teamCard('team-c')}${teamCard('anrichten')}${moment('ca. 17:00','Dinner, danach Schoko&shy;kuchen','fork')}</div></div>`;
+<div class="track">${teamCard('team-a')}${moment('ca. 14:00','Suppe','bowl')}${teamCard('team-b')}${moment('ca. 15:15','Besche&shy;rung','gift')}${teamCard('team-c')}${teamCard('anrichten')}${moment('ca. 18:00','Dinner, danach Schoko&shy;kuchen','fork')}</div></div>`;
 
-const wer={1:'Team A erwärmt',2:'Team B',3:'Team A',4:'Team C',5:'Vorbereitung, Team B richtet an',6:'Team A',7:'Vorbereitung',8:'Confit am 25., dann Team B und C',9:'Vorbereitung, Team B erwärmt',10:'Team C',11:'Vorbereitung'};
-const mli=n=>{const d=DISH[n];return `<li>${kugel(n)}<div><b>${d.n}</b><small>${d.f}${n==7?'':'e Menge'}. ${wer[n]}</small></div><em>${d.p?'S. '+d.p:'Eigenes Rezept'}</em></li>`};
-const menue=()=>`<div class="view menu">${topbar('','<h1>Das Menü</h1>')}<h2>Vorspeise, ca. 14:00</h2><ul>${mli(1)}</ul><h2>Dinner, ca. 17:00</h2><ul class="g">${[2,3,4,5,6,7,8,9,10].map(mli).join('')}</ul><h2>Dessert</h2><ul>${mli(11)}</ul></div>`;
+const KARTE=[['Vorspeise','ca. 14:00',[['Zucchini-Erbsen-Suppe','mit Basilikum, Feta und Zitrone']]],
+['Dinner','ca. 18:00',[['Lachs am Stück','mit Pinienkern-Salsa und Safran'],['Hackbällchen','mit Ricotta und Oregano in Tomatensauce'],['Röstkartoffeln','mit Knoblauch-Confit und Harissa'],['Gefüllte Zucchini','mit Parmesan und Pinienkern-Salsa'],['Geröstete Auberginen','mit Curry-Joghurt und Granatapfel'],['Blumenkohlsalat','mit Granatapfel und Pistazien'],['Heiße Kirschtomaten','auf kaltem Joghurt'],['Avocado-Bohnen-Püree','mit gebratenen Frühlingszwiebeln'],['Schwarz&shy;knoblauch-Butter','mit Sauerteigbrot']]],
+['Dessert','',[['Schokokuchen','mit Minze und Pistazien']]]];
+const zweig='<svg class="zweig" viewBox="0 0 120 26" aria-hidden="true"><g fill="none" stroke="#2c7a55" stroke-width="3" stroke-linecap="round"><path d="M50 15Q28 20 4 13M41 17l-6-10M41 17l-9 7M29 17l-6-10M29 17l-9 7M17 16l-5-9M17 16l-8 7M70 15q22 5 46-2M79 17l6-10M79 17l9 7M91 17l6-10M91 17l9 7M103 16l5-9M103 16l8 7"/></g><g fill="#a91d2c"><circle cx="55" cy="16" r="5"/><circle cx="65" cy="16" r="5"/><circle cx="60" cy="8" r="5"/></g></svg>';
+const menue=()=>`<div class="view menu"><button class="back" data-go="" aria-label="Zurück">${ico(I.back,26)}</button><div class="karte"><div class="deckel">${garland()}<div class="mk"><i></i><div class="ball"><h1>Menü</h1></div></div><p class="cap">Tabarellis Weihnachtsfeier</p><p>Samstag, 26. Dezember</p></div>
+<div class="blatt">${KARTE.map(([t,z,l],i)=>`${i?zweig:''}<section><h2>${t}</h2>${z?`<small>${z}</small>`:''}<ul class="${l.length>1?'g':''}">${l.map(([n,m])=>`<li><b>${n}</b><span>${m.replace(/\S+-\S+/g,'<em>$&</em>')}</span></li>`).join('')}</ul></section>`).join('')}</div></div></div>`;
 
 function card(c){const d=DISH[c.d]||{},n=c.n||d.n,op=openCards.has(c.id);
  const chk=(k,cls,h)=>`<button class="${cls}" role="checkbox" aria-checked="${on(k)}" data-k="${k}"><span class="box">${tick}</span><span class="t">${h}</span></button>`;
