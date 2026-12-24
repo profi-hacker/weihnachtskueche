@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Tabarellis Weihnachtsküche</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#a91d2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weihnachtsküche">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#a91d2c;--red2:#8a1422;--fir:#12402f;--fir2:#0c2f22;--leaf:#2c7a55;--pink:#f5c9c3;--snow:#fff;--ice:#fbf1ef;--ink:#23191a;--mute:#6d5a5b;--line:#ecd9d6;--wine:#561224;--spring:cubic-bezier(.3,1.7,.5,1);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;min-height:100%;background:var(--red);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background .4s}
+h1,h2,h3,.cap{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+main :focus-visible{outline-color:var(--red)}
+ul,ol{list-style:none;margin:0;padding:0}
+.view{animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:24px;font-weight:600;transition:transform .25s var(--spring),background .2s}
+.pill:active{transform:scale(.94)}
+.pill svg{flex:none}
+
+/* Start */
+.home{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.garland{position:absolute;inset:0 0 auto;width:100%;height:190px;z-index:2;pointer-events:none}
+.home .txt{align-self:end;padding:0 0 clamp(40px,9vh,90px) clamp(20px,5vw,72px);z-index:3}
+.home h1{font-size:clamp(38px,5.4vw,68px)}
+.home .txt p{font-size:19px;margin:16px 0 26px;color:#ffe3df}
+.home .pill{background:var(--red2);color:#fff}
+.hangs{display:flex;justify-content:center;gap:clamp(14px,3vw,44px);padding:0 clamp(12px,3vw,40px)}
+.hang{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:swing 3.4s ease-out 1}
+.hang:nth-child(2){animation-delay:.15s}
+.hang i{width:2px;height:var(--s);background:#f7d9b0}
+.hang:hover{animation:swing2 1.6s ease-out 1}
+@keyframes swing{0%{transform:rotate(5deg)}25%{transform:rotate(-3.4deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-1deg)}100%{transform:none}}
+@keyframes swing2{25%{transform:rotate(2.4deg)}60%{transform:rotate(-1.5deg)}}
+.ball{position:relative;width:min(25.5vw,48vh,350px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;padding:10%;transition:transform .35s var(--spring);box-shadow:inset -18px -22px 0 #0002}
+.ball::before{content:"";position:absolute;top:-17px;left:50%;width:44px;height:22px;margin-left:-22px;border-radius:6px 6px 0 0;background:#e9bd7c;box-shadow:inset -9px 0 0 #c9974f}
+.ball::after{content:"";position:absolute;left:15%;top:17%;width:13%;height:23%;border-radius:50%;background:#fff;opacity:.5;rotate:38deg}
+.hang:active .ball{transform:scale(.95)}
+.ball .cap{font-size:clamp(50px,9.4vw,124px);line-height:.9}
+.ball span{font-weight:700;font-size:clamp(14px,1.7vw,21px);line-height:1.2;margin-top:8px}
+.b25{background:var(--pink);color:var(--red2)}.b26{background:var(--fir);color:#fff}
+
+/* Kopf */
+.top{display:flex;align-items:center;gap:14px}
+.back{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff24;flex:none;transition:transform .25s var(--spring)}
+.back:active{transform:scale(.88)}
+
+/* Feier */
+.party{min-height:100vh;min-height:100dvh;color:#fff;padding:22px clamp(16px,2.4vw,34px) 28px;display:flex;flex-direction:column;gap:22px}
+.party h1{font-size:clamp(28px,3.6vw,44px)}.party .top p{color:#cfe5d9}
+.track{flex:1;display:flex;gap:10px;align-items:stretch}
+.team{flex:1;border-radius:22px;padding:22px 15px 18px;display:flex;flex-direction:column;position:relative;transition:transform .3s var(--spring);background:var(--c);color:var(--f,#fff)}
+.team:active{transform:scale(.97)}
+.team .cap{font-size:clamp(26px,2.6vw,34px)}
+.team b{font-size:18px;line-height:1.25;margin-top:6px}
+.team .at,.moment .at{font-weight:600;font-size:16px;margin-bottom:10px;opacity:.95}
+.team ul{margin:20px 0;display:grid;gap:clamp(12px,2.8vh,24px);align-content:start}
+.team li{display:flex;gap:9px;align-items:center;font-weight:500;line-height:1.2;font-size:16px}
+.team .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.team .go svg{transition:transform .3s var(--spring)}.team:hover .go svg{transform:translateX(5px)}
+.now{position:absolute;top:-13px;left:18px;background:#fff;color:var(--red);font-weight:700;font-size:14px;padding:3px 12px;border-radius:14px}
+.moment{flex:0 0 86px;border-radius:22px;padding:22px 4px;text-align:center;background:var(--fir2);display:flex;flex-direction:column;align-items:center;gap:0}
+.moment .at{white-space:nowrap;font-size:15px}.moment b{font-size:15px;line-height:1.25}
+.moment svg{margin:auto 0 0}
+
+/* Kugel */
+.kugel{flex:none;width:var(--k,34px);height:var(--k,34px);border-radius:50%;display:grid;place-items:center;position:relative;font:400 calc(var(--k,34px)*.47)/1 Caprasimo,Georgia,serif;background:var(--kb,#fff);color:var(--kf,var(--red));transition:background .4s,color .4s}
+.kugel::before{content:"";position:absolute;top:-4px;width:26%;height:6px;border-radius:2px 2px 0 0;background:#d9a75f}
+.kugel svg{position:absolute;inset:18%;width:64%;height:64%;opacity:0}
+.kugel.ok{background:var(--leaf);color:transparent}.kugel.ok svg{opacity:1}
+.kugel.ok path{animation:draw .45s .1s ease-out backwards}
+.kugel path,.box path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24}
+@keyframes draw{from{stroke-dashoffset:24}}
+
+/* Arbeitsansicht */
+.work{display:grid;grid-template-columns:clamp(264px,28vw,340px) minmax(0,1fr);min-height:100vh;min-height:100dvh;background:var(--ice)}
+.rail{background:var(--c);color:var(--f,#fff);padding:22px 22px 30px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.rail h1{font-size:clamp(30px,3.2vw,40px)}.rail .who{font-size:20px;font-weight:600;margin-top:6px}
+.rail .start{font:400 26px/1.1 Caprasimo,Georgia,serif}
+.bar{height:12px;border-radius:6px;background:#00000030;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--bf,#fff);transition:width .6s var(--ease)}
+.rail h2{font:700 16px/1.3 Figtree,sans-serif;margin-bottom:4px}
+.rail .note{font-size:16px;line-height:1.42}
+.tips summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;list-style:none}.tips summary::-webkit-details-marker{display:none}.tips summary::after{content:"";width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-5px;transition:transform .3s var(--spring)}.tips[open] summary::after{transform:rotate(225deg);margin-top:4px}.note+.note{margin-top:16px}
+@media(min-width:960px){.tips summary{display:none}}
+.rail .foot{margin-top:auto;font-size:14px;display:grid;gap:8px;justify-items:start}
+.reset{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.list{padding:22px clamp(16px,2.4vw,30px) 130px;display:grid;gap:14px;align-content:start;max-width:1000px;width:100%}
+.card{background:#fff;border-radius:20px;position:relative;scroll-margin-top:14px;box-shadow:0 1px 0 var(--line);transition:box-shadow .3s}
+.card.open{box-shadow:0 10px 34px #56122420}
+.head{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 18px 18px 16px;border-radius:20px}
+.head .kugel{--k:50px;--kb:var(--red);--kf:#fff}
+.head h3{font-size:23px}
+.head p{margin-top:4px;line-height:1.35;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:15px;font-weight:600;color:var(--ink)}
+.meta span{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.tg{width:44px;height:44px;border-radius:50%;background:var(--ice);position:relative;transition:background .3s,transform .4s var(--spring)}
+.tg::before,.tg::after{content:"";position:absolute;left:14px;top:20.5px;width:16px;height:3px;border-radius:2px;background:var(--red);transition:transform .4s var(--spring),background .3s}
+.tg::after{transform:rotate(90deg)}
+.open .tg{background:var(--red);transform:rotate(180deg)}.open .tg::before,.open .tg::after{background:#fff}.open .tg::after{transform:none}
+.head:active .tg{scale:.88}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.open .fold{grid-template-rows:1fr}
+.fold>div{overflow:hidden;visibility:hidden;transition:visibility .5s}.open .fold>div{visibility:visible}
+.factor{display:flex;align-items:center;gap:16px;background:var(--pink);color:var(--wine);padding:13px 20px}
+.factor .cap{font-size:30px;white-space:nowrap;flex:none}.factor p{line-height:1.35}
+.cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:26px;padding:20px}
+.cols h4{margin:0 0 6px;font-size:17px}
+.ing li button{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 0;min-height:44px;align-items:center;border-bottom:1px solid var(--line);line-height:1.3;font-size:16px}
+.ing .box{width:20px;height:20px;border-width:2px}
+.ing [aria-checked=true] .t{color:#8b7778;text-decoration:line-through}
+.gear{margin-top:16px;font-size:16px;line-height:1.4}
+.box{width:32px;height:32px;border-radius:50%;border:2.5px solid #cfa9a6;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.box svg{width:66%;height:66%;opacity:0}
+.box path{stroke-dashoffset:24;transition:stroke-dashoffset .35s ease-out}
+[aria-checked=true]>.box{background:var(--leaf);border-color:var(--leaf);animation:pop .42s var(--spring)}
+[aria-checked=true]>.box svg{opacity:1}[aria-checked=true]>.box path{stroke-dashoffset:0}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.16)}}
+.steps li{border-bottom:1px solid var(--line);padding:4px 0}
+.steps li:last-child{border:0}
+.st{width:100%;display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding:10px 0;font-size:18px;line-height:1.42;align-items:start}
+.st .t{transition:color .3s;padding-top:3px}.st[aria-checked=true] .t{color:#8b7778}
+.st b{font-weight:700}.st .at{color:var(--red);font-weight:700}
+.st[aria-checked=true] .at{color:inherit}
+.adj{margin:0 0 10px 46px;padding:9px 13px;border-radius:10px;background:var(--ice);font-size:15.5px;line-height:1.4}
+.adj b{color:var(--red)}
+.tm{margin:0 0 12px 46px;min-height:44px;padding:0 18px 0 14px;background:var(--fir);color:#fff;font-variant-numeric:tabular-nums}
+.tm.run{background:var(--red)}
+.next{margin:0 20px 20px;background:var(--red);color:#fff}
+.hint{margin:0 20px 18px;padding:12px 16px;border-radius:12px;background:#e7f1ec;color:var(--fir2);line-height:1.42;font-size:16px}
+.donebox{background:var(--fir);color:#fff;border-radius:20px;padding:24px;display:grid;gap:12px;justify-items:start;animation:in .6s var(--spring)}
+.donebox h2{font-size:30px}.donebox .pill{background:#fff;color:var(--fir)}
+.donebox[hidden]{display:none}
+.fl{position:absolute;left:41px;top:44px;width:11px;height:11px;border-radius:50%;background:var(--h);pointer-events:none;z-index:4;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+/* Timer-Leiste */
+#dock{position:fixed;z-index:20;right:16px;bottom:16px;display:grid;gap:8px;width:min(380px,calc(100vw - 32px))}
+.run-t{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--fir2);color:#fff;border-radius:18px;padding:9px 10px 9px 18px;box-shadow:0 8px 26px #0005;animation:in .35s var(--spring)}
+.run-t b{font:400 25px/1 Caprasimo,Georgia,serif;font-variant-numeric:tabular-nums;min-width:74px}
+.run-t span{font-size:15px;line-height:1.25}
+.run-t button{min-width:44px;height:44px;border-radius:22px;background:#ffffff22;text-align:center;font-weight:700;font-size:15px;padding:0 12px}
+.run-t.end{background:var(--red);animation:ring .5s infinite alternate}
+.run-t.end button{background:#fff;color:var(--red)}
+@keyframes ring{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+
+/* Menü */
+.menu{min-height:100vh;min-height:100dvh;color:#fff;padding:22px clamp(16px,5vw,72px) 60px}
+.menu h1{font-size:clamp(34px,4.6vw,54px)}
+.menu h2{font-size:25px;margin:30px 0 6px;color:var(--pink)}
+.menu .g{columns:2;column-gap:48px}
+.menu li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff30;break-inside:avoid}
+.menu li b{display:block;line-height:1.25;font-size:18px}.menu li small{font-size:15px;color:#ffdcd8;line-height:1.3;display:block}
+.menu li em{font-style:normal;font-weight:700;white-space:nowrap}
+.menu .kugel{--k:42px;margin-top:4px}
+
+@media(min-width:960px) and (max-width:1120px){.track{gap:7px}.moment{flex-basis:78px;padding-inline:2px}.moment .at{font-size:14px}.moment b{font-size:14px}.team{padding-inline:12px}.team li{font-size:15px;gap:7px}.team .cap{font-size:25px}}
+@media(max-width:959px){.moment .at{flex:none}
+ .home{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .hangs{order:-1;padding-inline:12px}.hang{--s2:1}
+ .ball{width:min(43vw,300px)}.ball .cap{font-size:clamp(46px,14vw,110px)}.ball span{font-size:clamp(14px,3.8vw,20px)}
+ .home .txt{padding:34px 20px 44px;align-self:center}
+ .garland{height:130px}
+ .track{flex-direction:column}.team{padding:18px}.team ul{margin:14px 0}.team .cap{font-size:32px}
+ .moment{flex:none;flex-direction:row;padding:10px 18px;text-align:start;gap:14px}.moment .at{margin:0}.moment svg{margin:0 0 0 auto;width:28px;height:28px}.moment b{font-size:17px}
+ .work{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .rail{position:static;height:auto;padding:16px 18px 14px;gap:10px}.rail .foot{margin:0}
+ .menu .g{columns:1}
+}
+@media(max-width:1000px){.cols{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){.head{gap:12px;padding:16px 12px}.head .kugel{--k:42px}.head h3{font-size:20px}.cols{padding:16px}.factor{padding:12px 16px;gap:12px}.factor .cap{font-size:25px}.next,.hint{margin-inline:16px}.list{padding-inline:12px}}
+@media(max-height:560px) and (min-width:600px){.home{grid-template-columns:5fr 7fr;grid-template-rows:none}.hangs{order:0}.garland{height:100px}.ball{width:min(27vw,58vh)}.ball .cap{font-size:7vw}.ball span{font-size:14px}.home .txt{align-self:end;padding-bottom:24px}.home h1{font-size:34px}.home .txt p{margin:8px 0 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dock" aria-live="polite"></div>
+<script>
+{
+/* ---------- Inhalt ----------
+   Schritt: [Text, {t:Timer-Minuten, at:Startzeit, adj:Abweichung vom Buch}]   *so* wird fett */
+const DISH={
+ 1:{n:'Zucchini-Erbsen-Suppe',p:65,f:'1-fach',b:'Buch: für 8 Personen'},
+ 2:{n:'Gefüllte Zucchini mit Pinienkern-Salsa',p:72,f:'2-fach',b:'Buch: 4 Hälften. Wir machen 8 Hälften.'},
+ 3:{n:'Geröstete Auberginen mit Curry-Joghurt',p:78,f:'1,5-fach',b:'Buch: für 4 Personen. Wir machen es für etwa 6.'},
+ 4:{n:'Heiße Kirschtomaten auf kaltem Joghurt',p:82,f:'1,5-fach',b:'Buch: für 4 Personen. Wir machen es für etwa 6.'},
+ 5:{n:'Püree aus Avocado und Dicken Bohnen',p:118,f:'2-fach',b:'Buch: für 4 Personen. Wir machen es für 8.'},
+ 6:{n:'Blumenkohlsalat mit Granatapfel und Pistazien',p:103,f:'1,5-fach',b:'Buch: für 4 Personen. Wir machen es für etwa 6.'},
+ 7:{n:'Schwarz&shy;knoblauch-Butter',f:'250 g',b:'Eigenes Rezept, steht nicht im Buch.'},
+ 8:{n:'Röstkartoffeln mit Knoblauch-Confit',p:154,f:'1-fach',b:'Buch: für 6 bis 8 Personen. Menge wie im Buch.'},
+ 9:{n:'Hackbällchen mit Ricotta und Oregano',p:233,f:'2-fach',b:'Buch: 12 bis 14 Stück. Wir machen 24 bis 28.'},
+ 10:{n:'Lachs am Stück mit Pinienkern-Salsa',p:258,f:'2-fach',b:'Buch: 4 Filets, 500 g. Wir machen ein Stück mit 1 kg.'},
+ 11:{n:'Schokokuchen mit Minze und Pistazien',p:300,f:'1-fach',b:'Buch: 24 Stücke. Menge wie im Buch.'}
+};
+const VIEWS={
+ vorbereitung:{back:'',c:'#12402f',t:'Vorbereitung',who:'25. Dezember',done:['Alles vorbereitet','Morgen geht es ca. 12:30 mit Team A los.'],
+  notes:[['Gleich zum Start','250 g Butter aus dem Kühlschrank nehmen, sie muss für die Schwarzknoblauch-Butter weich sein.'],['Gute Reihenfolge','Kuchen zuerst, er steht 2 bis 3 Stunden kalt. Das Confit gart allein im Ofen, während ihr die Hackbällchen macht.']],
+  cards:[
+  {id:'v-kuchen',d:11,s:'Komplett machen und kalt stellen',g:['Herd','Kühlschrank'],
+   i:['*200 g* Bitterschokolade, 70 %','*100 g* Bitterschokolade mit Minze','*120 g* Butter','*100 g* Agavendicksaft','*100 g* Rosinen','*2 EL* Apfelsaft','*170 g* Vollkornkekse','*100 g* Pistazienkerne','*1 kräftige Prise* Salz'],
+   e:'Form 28 × 18 cm, Backpapier, Topf und hitzefeste Schüssel, Frischhaltefolie',
+   h:'Von den Rosinen 200 g für den Lachs morgen aufheben.',
+   st:[['Rosinen mit *2 EL Apfelsaft* mischen und einweichen lassen.',{t:30,adj:'Im Buch steht Rum. Mit Apfelsaft kann das Kind mitessen.'}],['Form mit Backpapier auslegen.'],['Beide Schokoladen in Stücke brechen, Butter würfeln, Kekse in etwa 2 cm große Stücke brechen.'],['Pistazien hacken. *25 g* feine Splitter für obendrauf beiseitelegen.'],['Schokolade, Butter, *100 g Agavendicksaft* und die Prise Salz in der Schüssel über leicht siedendem Wasser 2 bis 3 Minuten rühren, bis alles glatt ist. Der Schüsselboden darf das Wasser nicht berühren.',{adj:'Im Buch steht heller Zuckerrübensirup, wir nehmen gleich viel Agavendicksaft. Der Kuchen kann dadurch etwas weicher werden, also lieber die vollen 3 Stunden kalt stellen.'}],['Rosinen samt Apfelsaft, Kekse und die *75 g* Pistazien unterheben, bis alles mit Schokolade überzogen ist.'],['In die Form füllen, glatt streichen, die feinen Pistazien darüberstreuen.'],['Abkühlen lassen.',{t:10}],['Form fest in Folie wickeln und 2 bis 3 Stunden kalt stellen, bis die Masse fest ist.',{t:120}],['In *24 Riegel* schneiden und in einer dichten Box im Kühlschrank lagern.']]},
+  {id:'v-confit',d:8,n:'Knoblauch-Confit',s:'Nur das Confit für die Röstkartoffeln',g:['Ofen','Kühlschrank'],
+   i:['*2 große* Knoblauchknollen (90 g geschälte Zehen)','*130 g* Gänse- oder Entenschmalz','*4 Zweige* Rosmarin','*6 Zweige* Thymian'],
+   e:'Kleiner ofenfester Topf mit Deckel, Sieb, hitzefeste Schüssel',
+   st:[['Ofen auf *150 °C Umluft* vorheizen.'],['Alle Knoblauchzehen ablösen und schälen.'],['Knoblauch, Schmalz, Rosmarin und Thymian in den Topf geben, Deckel drauf.'],['Im Ofen garen, bis der Knoblauch weich und karamellig ist.',{t:40}],['Das Fett durch ein Sieb in die Schüssel gießen. *Nicht wegschütten*, darin werden morgen die Kartoffeln gewendet.'],['Knoblauch und Kräuter in eine zweite Dose geben.'],['Kurz abkühlen lassen, beides abdecken und gleich in den Kühlschrank stellen. Knoblauch in Fett nicht über Nacht draußen lassen.']]},
+  {id:'v-hack',d:9,s:'Komplett in der Sauce garen',g:['Herd','Kühlschrank'],
+   i:['*1 kg* Rinderhack','*500 g* Ricotta','*200 g* Weißbrot ohne Rinde','*120 g* Parmesan, gerieben','*2 große* Eier, verquirlt','*4 große* Zwiebeln, gehackt (ca. 660 g)','*8* Knoblauchzehen, zerdrückt','*40 g* Oreganoblätter, gehackt','*40 g* Petersilie, gehackt','*800 g* stückige Tomaten (2 Dosen)','*1 l* Hühnerbrühe','*8 EL* Olivenöl','Salz, schwarzer Pfeffer'],
+   e:'Sehr großer Topf mit Deckel (oder zwei Töpfe), große Pfanne, Mixer, große Schüssel',
+   h:'Für die Auberginen, Zucchini und den Blumenkohl braucht ihr morgen noch 4 kleine Zwiebeln und frischen Oregano. Also nicht alles aufbrauchen.',
+   st:[['Zwiebeln, Knoblauch und Oregano vorbereiten und *halbieren*: eine Hälfte für die Sauce, eine für die Bällchen.'],['Sauce: *4 EL Öl* im großen Topf erhitzen. Die erste Hälfte Zwiebeln, Knoblauch und Oregano weich dünsten, ohne dass sie braun wird.',{t:10}],['Tomaten, *500 ml Brühe*, *1 TL Salz* und Pfeffer dazu. Bei mittlerer Hitze eindicken lassen, ab und zu rühren. Bei doppelter Menge kann es etwas länger dauern.',{t:15}],['Weißbrot im Mixer fein zerkleinern.'],['Hack, Brotbrösel, Ricotta, Parmesan, Eier, Petersilie, *1½ TL Salz*, Pfeffer und die zweite Hälfte Zwiebeln, Knoblauch und Oregano mit den Händen gut mischen.'],['*24 bis 28 Bällchen* formen.'],['In der Pfanne in *4 Portionen* rundum anbraten, etwa 8 Minuten pro Portion und je *1 EL Öl*.',{t:8}],['Bällchen vorsichtig in die Sauce legen. Mit der übrigen Brühe auffüllen, bis sie fast bedeckt sind. Reicht sie nicht, Wasser nehmen.'],['Deckel drauf und bei kleiner bis mittlerer Hitze köcheln.',{t:30}],['Deckel ab, Hitze etwas höher und die Sauce einkochen, bis sie dick wie Pastasauce ist.'],['Vom Herd nehmen und durchziehen lassen.',{t:10}],['In flachen Behältern abkühlen lassen und spätestens nach 2 Stunden in den Kühlschrank stellen.'],['Etwas Oregano zum Bestreuen für morgen aufheben.']]},
+  {id:'v-pueree',d:5,s:'Püree und Topping komplett machen',g:['Herd','Kühlschrank'],
+   i:['*500 g* TK Dicke Bohnen','*2 große* reife Avocados (ca. 380 g Fruchtfleisch)','*2* Bio-Zitronen (2 lange Streifen Schale, 3 EL Saft)','*8 EL* Olivenöl','*4* Frühlingszwiebeln, in dünnen Scheiben','Salz'],
+   e:'Topf, Sieb, Mixer, kleine Pfanne, Frischhaltefolie, 2 Dosen',
+   st:[['Salzwasser aufkochen und die Bohnen kurz hineingeben.',{t:2}],['Abgießen, kalt abschrecken, abtropfen lassen.'],['Die Bohnenkerne aus der Haut drücken. Das dauert, zu zweit geht es schneller.'],['*100 g* Kerne für das Topping beiseitestellen.'],['Zitronen: erst *2 lange Streifen Schale* abschälen, dann *3 EL Saft* pressen.'],['Übrige Kerne mit Avocado, Zitronensaft, *4 EL Öl* und *½ TL Salz* fast glatt pürieren.'],['Püree in eine Dose geben und Folie *direkt auf die Oberfläche* drücken, damit es grün bleibt. Kalt stellen.'],['Topping: *4 EL Öl* erhitzen, Frühlingszwiebeln und Zitronenschale braten.',{t:1}],['Vom Herd nehmen, die 100 g Bohnen und eine Prise Salz unterrühren. Getrennt vom Püree kalt stellen.']]},
+  {id:'v-butter',d:7,s:'Komplett machen und kalt stellen',g:['Kühlschrank'],
+   i:['*250 g* weiche Butter','*1 Knolle* schwarzer Knoblauch (10 bis 12 Zehen)','*½ TL* Meersalzflocken','Nach Belieben etwas Zitronenschale oder Thymian'],
+   e:'Schüssel, Gabel, Frischhaltefolie',
+   st:[['Schwarzen Knoblauch schälen und mit der Gabel zu Paste zerdrücken.'],['Mit der weichen Butter und dem Salz glatt verrühren.'],['Abschmecken, nach Belieben Zitronenschale oder Thymian dazu.'],['In Folie zur Rolle formen oder in ein Schälchen füllen und kalt stellen.']]},
+  {id:'v-morgen',n:'Für morgen bereitlegen',s:'Kleine Dinge, die sonst mittags fehlen',g:[],
+   st:[['Eingefrorenes Brot herausnehmen. Team B braucht 2 Scheiben Sauerteigbrot für die Zucchini.'],['Backpapier prüfen, es werden etwa 6 Bögen gebraucht.'],['Platten und Schalen für 9 Gerichte herausstellen, dazu Suppenschalen und Löffel.'],['Prüfen, ob die Form für die Kirschtomaten in den Airfryer passt.'],['Klären, ob zur Suppe auch Feta und Zitrone mitkommen.'],['Buch, iPad und Ladekabel in die Küche legen.'],['Lachs an die kälteste Stelle im Kühlschrank legen, meist ganz unten über dem Gemüsefach. Prüfen, ob er mindestens bis *26.12.* haltbar ist.']]}
+ ]},
+ 'team-a':{back:'feier',c:'#a91d2c',t:'Team A',who:'Dani und Laura',at:'12:30',done:['Team A ist fertig','Suppe genießen. Danach übernimmt Team B die Küche, ca. 14:15.'],
+  notes:[['Zu zweit aufteilen','Eine Person macht die Auberginen und den Joghurt. Die andere macht den Blumenkohl, die Kräuter und die Granatäpfel.'],['Ofen','Zuerst die Auberginen auf zwei Blechen bei 220 °C, direkt danach der Blumenkohl bei 200 °C.'],['Übergabe','Auberginen und Blumenkohl werden erst kurz vor dem Dinner angerichtet.']],
+  cards:[
+  {id:'a-aub',d:3,s:'Rösten, Joghurt und Topping machen',g:['Ofen','Herd'],
+   i:['*5 große* Auberginen (ca. 1,6 kg)','*10 EL* Erdnussöl','*300 g* griechischer Joghurt','*3 TL* mittelscharfes Currypulver','*knapp ½ TL* Kurkuma','*2* Bio-Limetten (1½ TL Schale, 3 TL Saft)','*2 kleine* Zwiebeln, in dünnen Ringen (ca. 220 g)','*45 g* gehobelte Mandeln','*¾ TL* Kreuzkümmelsamen','*¾ TL* Koriandersamen','*60 g* Granatapfelkerne','Salz, schwarzer Pfeffer'],
+   e:'2 Bleche, Backpapier, Sparschäler, große Schüssel, große Pfanne, Mörser',
+   st:[['Ofen sofort auf *220 °C Umluft* vorheizen.',{at:'12:30'}],['Auberginen streifenweise schälen, sodass helle und dunkle Streifen bleiben. Quer in *2 cm dicke Scheiben* schneiden.'],['In der Schüssel mit *7 EL Öl*, *¾ TL Salz* und viel Pfeffer gründlich mischen.'],['Auf zwei Blechen mit Backpapier verteilen und 40 bis 45 Minuten rösten, bis die Scheiben dunkelbraun sind. Nach der Hälfte die Bleche tauschen.',{at:'12:50',t:40,adj:'Das Buch nimmt ein Blech. Unsere Menge braucht zwei, damit die Scheiben rösten und nicht dämpfen.'}],['Limetten: erst *1½ TL Schale* abreiben und aufheben, dann *3 TL Saft* pressen.'],['Joghurt mit *1½ TL Curry*, Kurkuma, Limettensaft, einer großzügigen Prise Salz und Pfeffer verrühren. Kalt stellen.'],['Kreuzkümmel und Koriander ohne Fett kurz rösten, bis sie duften. Leicht zerstoßen.'],['*3 EL Öl* erhitzen und die Zwiebelringe unter Rühren weich und dunkelbraun braten.',{t:8}],['Restliche *1½ TL Curry*, Mandeln und eine Prise Salz dazu und weiterbraten, bis die Mandeln hellbraun sind.',{t:2}],['Auberginen aus dem Ofen nehmen und abkühlen lassen. Den Ofen gleich für den Blumenkohl auf 200 °C stellen.'],['Alles für später zusammenstellen: Auberginen und Zwiebeln abgedeckt bei Zimmertemperatur, Joghurt im Kühlschrank.']]},
+  {id:'a-blumen',d:6,s:'Rösten und alles zum Mischen vorbereiten',g:['Ofen','Herd'],
+   i:['*1 großer und 1 kleiner* Blumenkohl (ca. 1,2 kg)','*2 kleine* Zwiebeln, in groben Ringen (ca. 200 g)','*8 EL* Olivenöl','*40 g* Petersilie','*15 g* Minze','*15 g* Estragon','*120 g* Granatapfelkerne','*60 g* Pistazienkerne','*1½ TL* gemahlener Kreuzkümmel','*gut 2 EL* Zitronensaft','Salz'],
+   e:'Grobe Reibe, 1 Blech, Backpapier, 2 Schüsseln, kleine Pfanne',
+   st:[['Ein Drittel vom Blumenkohl (*ca. 400 g*) roh in eine Schüssel raspeln. Abgedeckt kalt stellen.'],['Den Rest in *3 cm große Röschen* teilen. Zarte Blätter mitverwenden.'],['Röschen, Blätter und Zwiebelringe mit *3 EL Öl* und *knapp ½ TL Salz* mischen und auf ein Blech mit Backpapier geben.'],['Granatäpfel entkernen: *120 g* für den Salat, *60 g* für die Auberginen.'],['Pistazien ohne Fett kurz rösten und grob hacken.'],['Sobald die Auberginen draußen sind: Blumenkohl bei *200 °C Umluft* rösten, bis er gar und goldbraun ist.',{at:'13:35',t:20}],['Petersilie, Minze und Estragon grob hacken und abgedeckt kalt stellen.'],['Zitronensaft pressen und mit *5 EL Öl*, Kreuzkümmel und *knapp ½ TL Salz* verrühren.'],['Blumenkohl aus dem Ofen nehmen und bei Zimmertemperatur abkühlen lassen. Gemischt wird erst kurz vor dem Dinner.',{adj:'So empfiehlt es auch das Buch: geröstet hält er 4 bis 6 Stunden, gemischt wird direkt vor dem Servieren.'}]]},
+  {id:'a-suppe',d:1,s:'Ist schon gekocht, nur erwärmen und servieren',g:['Herd'],
+   i:['Fertige Suppe (wird mitgebracht)','*200 g* Feta','*1* Bio-Zitrone (1 TL Schale)','Etwas Olivenöl','Schwarzer Pfeffer'],
+   e:'Großer Topf, Suppenschalen und Löffel für 9',
+   h:'Die Buchmenge ist für 8 Personen. Für 8 Erwachsene und 1 Kind also etwas kleinere Portionen schöpfen.',
+   st:[['Suppe bei mittlerer Hitze langsam erwärmen und öfter rühren. *Heiß machen, aber nicht kochen lassen*, sonst verliert sie das Grün.',{at:'13:40'}],['Feta in 1 bis 2 cm große Stücke bröckeln, *1 TL Zitronenschale* abreiben.'],['Abschmecken, wenn nötig nachsalzen.'],['Auf 9 Schalen verteilen. Feta, Zitronenschale, eine kräftige Prise Pfeffer und etwas Olivenöl darüber.'],['Servieren.',{at:'14:00'}]]}
+ ]},
+ 'team-b':{back:'feier',c:'#2c7a55',t:'Team B',who:'Carola und HP',at:'14:15',done:['Team B ist fertig','Zeit für Pause und Bescherung. Ca. 15:45 macht Team C weiter.'],
+  notes:[['Zu zweit aufteilen','Eine Person macht die Zucchini. Die andere schält Kartoffeln und kümmert sich dann um Hackbällchen und Püree.'],['Vom Vortag','Hackbällchen, Püree und das Topping stehen im Kühlschrank.'],['Übergabe','Ofen aus. Kartoffeln offen stehen lassen. Während der Bescherung auch den Herd ausschalten.']],
+  cards:[
+  {id:'b-zucch',d:2,s:'Füllung machen, füllen und backen',g:['Ofen','Herd'],
+   i:['*4 große* Zucchini (ca. 1 kg)','*1* Knoblauchzehe, zerdrückt','*2 große* Eier, verquirlt','*80 g* Parmesan, gerieben','*2 Scheiben* Sauerteigbrot mit Kruste (80 g)','*200 g* Kirschtomaten','*2 große* Bio-Zitronen (4 TL Schale, 2 EL Saft)','*8 EL* fein gehackter Oregano (10 g), plus einige Blätter','*70 g* Pinienkerne','*6 EL* Olivenöl','Salz'],
+   e:'Blech, Backpapier, Teelöffel, Sieb, Mixer, 2 Schüsseln, kleine Pfanne',
+   h:'Von den 700 g Kirschtomaten nur 200 g nehmen. Die anderen 500 g braucht Team C.',
+   st:[['Ofen sofort auf *230 °C Umluft* vorheizen.',{at:'14:15'}],['Pinienkerne ohne Fett goldbraun rösten. Dabei bleiben, sie verbrennen schnell.'],['Zucchini längs halbieren und mit dem Teelöffel aushöhlen. Etwa *1 cm Rand* stehen lassen.'],['Fruchtfleisch im Sieb kräftig ausdrücken. Es sollen etwa *200 g* übrig bleiben.'],['Brot im Mixer fein zerkleinern.'],['Fruchtfleisch mit Knoblauch, Eiern, Parmesan, Brotbröseln und *½ TL Salz* verrühren.'],['Tomaten vierteln, mit den Händen kräftig zusammendrücken und unterrühren.'],['*4 TL Zitronenschale*, gehackten Oregano und Pinienkerne mischen. *Die Hälfte* in die Füllung, die andere Hälfte für die Salsa aufheben.'],['Zucchinihälften aufs Blech setzen, mit *2 EL Öl* beträufeln, mit *¼ TL Salz* bestreuen und füllen.'],['Backen, bis die Füllung fest und goldbraun ist.',{at:'14:50',t:15}],['Salsa: die aufgehobene Hälfte mit *2 EL Zitronensaft*, *4 EL Öl* und *¼ TL Salz* verrühren.'],['Zucchini abkühlen lassen und den Ofen ausschalten. Die Salsa kommt erst kurz vor dem Dinner drauf.']]},
+  {id:'b-kart',d:8,n:'Kartoffeln vorgaren',s:'Schälen, vorgaren und ausdampfen lassen',g:['Herd'],
+   i:['*2 kg* mehligkochende Kartoffeln','Salz für das Wasser'],e:'Sehr großer Topf, Sieb, Schäler',
+   st:[['Großen Topf mit Salzwasser aufsetzen, Deckel drauf.',{at:'14:15'}],['Kartoffeln schälen und in *5 cm große Stücke* schneiden.'],['Ins kochende Wasser geben und vorgaren.',{t:10}],['Abgießen, gut abtropfen lassen und im Sieb rütteln, bis die Ränder rau sind. Das macht sie später knusprig.'],['Ausdampfen lassen.',{t:10}],['Offen für Team C stehen lassen.']]},
+  {id:'b-hack',d:9,s:'Vom Vortag nehmen, erwärmen und warm halten',g:['Herd'],
+   i:['Fertige Hackbällchen in Sauce (24 bis 28 Stück)','Etwas Wasser, falls die Sauce zu dick ist'],e:'Großer Topf mit Deckel',
+   st:[['Hackbällchen mit der Sauce in den Topf geben, bei Bedarf einen Schluck Wasser dazu.',{at:'14:45'}],['Zugedeckt bei kleiner bis mittlerer Hitze langsam erwärmen und vorsichtig rühren, bis die Sauce blubbert und die Bällchen *innen richtig heiß* sind.'],['Auf kleinster Stufe warm halten.'],['Wenn alle zur Bescherung gehen: *Herd aus, Deckel drauf lassen*. Team C schaltet danach wieder ein.']]},
+  {id:'b-pueree',d:5,s:'Vom Vortag nehmen und anrichten',g:['Kühlschrank'],
+   i:['Fertiges Püree','Fertiges Topping mit Frühlingszwiebeln und Bohnen'],e:'Große flache Platte oder Schale, Folie',
+   st:[['Püree durchrühren und abschmecken. Oft fehlt noch etwas Salz oder Zitrone.'],['Auf der Platte verstreichen, außen einen kleinen Rand hochziehen.'],['Abdecken und kalt stellen.'],['Topping aus dem Kühlschrank nehmen, es soll Zimmertemperatur haben. Es kommt erst kurz vor dem Dinner drauf.']]}
+ ]},
+ 'team-c':{back:'feier',c:'#561224',t:'Team C',who:'Philipp und Simon',at:'15:45',done:['Team C ist fertig','Alles auf den Tisch, ca. 17:00 gibt es Dinner.'],
+  notes:[['Zu zweit aufteilen','Eine Person macht die Kartoffeln und den Lachs im Ofen. Die andere macht Salsa, Joghurt und Tomaten.'],['Ofen','Beides bei 200 °C. Kartoffeln auf Blech 1 ab ca. 16:00, Lachs auf Blech 2 ab ca. 16:40.'],['Vom Vortag','Confit, Schmalz und Butter stehen im Kühlschrank.']],
+  cards:[
+  {id:'c-kart',d:8,s:'Fertig rösten, dann das Confit dazu',g:['Ofen','Herd'],
+   i:['*2 kg* vorgegarte Kartoffeln von Team B','Schmalz und Knoblauch-Confit vom Vortag','*40 g* feiner Hartweizengrieß','*2 TL* Kümmelsamen','*2 EL* Rosen-Harissa (30 g)','*2 TL* Meersalzflocken'],
+   e:'Blech, Backpapier, große Schüssel, kleiner Topf, Mörser',
+   h:'Harissa ist scharf. Für das Kind ein paar Kartoffeln vorher ohne Harissa wenden und in eine Ecke vom Blech legen.',
+   st:[['Ofen sofort auf *200 °C Umluft* vorheizen.',{at:'15:45'}],['Kümmel ohne Fett kurz rösten und leicht zerstoßen.'],['Das Schmalz vom Vortag im kleinen Topf schmelzen, es ist im Kühlschrank fest geworden.'],['Kartoffeln in der Schüssel mit Schmalz, Grieß, Kümmel, Harissa und *2 TL Salzflocken* mischen.'],['Auf einem Blech mit Backpapier verteilen und goldbraun rösten. Zwischendurch ein- bis zweimal wenden.',{at:'16:00',t:45}],['Knoblauch-Confit und Kräuter unterheben und 10 bis 15 Minuten weiterrösten, bis alles dunkelbraun und knusprig ist.',{at:'16:45',t:12}],['Probieren, wenn nötig salzen, servieren.']]},
+  {id:'c-lachs',d:10,s:'Salsa machen, Lachs im Ofen garen',g:['Herd','Ofen'],
+   i:['*1 kg* Lachs am Stück mit Haut','*200 g* Rosinen (statt Korinthen)','*8 Stangen* Staudensellerie (ca. 360 g)','*60 g* Pinienkerne','*80 g* Kapern, plus *4 EL* Lake aus dem Glas','*80 g* große grüne Oliven, entsteint','*½ TL* Safranfäden','*40 g* Petersilie','*1* Bio-Zitrone (2 TL Schale, 2 TL Saft)','*11 EL* Olivenöl','Salz, schwarzer Pfeffer'],
+   e:'Blech, Backpapier, große Pfanne, kleine Schüsseln, wenn vorhanden ein Fleischthermometer',
+   st:[['Rosinen grob hacken, mit kochendem Wasser bedecken und quellen lassen.',{at:'15:45',t:20,adj:'Im Buch stehen Korinthen. Die sind kleiner, deshalb hacken wir die Rosinen vorher.'}],['Safran mit *2 EL heißem Wasser* verrühren.'],['Lachs trocken tupfen und mit den Fingern auf Gräten prüfen.'],['Mit der Haut nach unten auf ein Blech mit Backpapier legen. Mit *1 EL Öl*, *⅔ TL Salz* und Pfeffer einreiben. Bis 16:40 zurück in den Kühlschrank.'],['Sellerie und Oliven *1 cm* groß würfeln, Sellerieblätter aufheben. Pinienkerne und Petersilie grob hacken.'],['*10 EL Öl* stark erhitzen. Sellerie und Pinienkerne unter Rühren anbraten, bis die Kerne braun werden. Dabei bleiben.',{t:5}],['Vom Herd nehmen. Kapern mit Lake, Oliven und Safran samt Wasser dazu, leicht salzen.'],['Rosinen gut abtropfen lassen und mit Petersilie, *2 TL Zitronenschale* und *2 TL Saft* unterrühren.'],['Lachs auf dem zweiten Blech bei *200 °C* in den Ofen schieben, 15 bis 20 Minuten.',{at:'16:40',t:15,adj:'Im Buch werden einzelne Filets in der Pfanne gebraten. Für unser großes Stück ist die Ofenzeit ein Richtwert, je nach Dicke.'}],['Garprobe an der dicksten Stelle: Der Fisch lässt sich leicht zerteilen. Mit Thermometer sind es *ca. 55 °C* für saftig, ab 60 °C ist er ganz durch.'],['Auf eine Platte legen, Salsa darüber, mit Sellerieblättern bestreuen.']]},
+  {id:'c-tom',d:4,s:'Joghurt anrühren, Tomaten im Airfryer garen',g:['Airfryer','Kühlschrank'],
+   i:['*500 g* Kirschtomaten','*500 g* sehr fester griechischer Joghurt','*4½ EL* Olivenöl','*1 TL* Kreuzkümmelsamen','*¾ TL* Zucker','*5* Knoblauchzehen, in dünnen Scheiben','*5 Zweige* Thymian','*8 Stängel* Oregano','*1* Bio-Zitrone','*1½ TL* Isot Biber (oder ¾ TL Chiliflocken)','Meersalzflocken, schwarzer Pfeffer'],
+   e:'Hitzefeste Form, die in den Airfryer passt, weite Schale mit Rand',
+   st:[['Von einer Zitronenhälfte *5 Streifen Schale* dünn abschälen. Von der anderen Hälfte *¾ TL* Schale abreiben.'],['Joghurt mit der abgeriebenen Schale und *knapp ½ TL Salzflocken* verrühren. Bis zuletzt in den Kühlschrank, er soll eiskalt sein.'],['Tomaten in der Form mit Öl, Kreuzkümmel, Zucker, Knoblauch, Thymian, *5 Stängeln Oregano*, Zitronenstreifen, *¾ TL Salzflocken* und Pfeffer mischen.'],['Im Airfryer bei *200 °C* 12 bis 15 Minuten garen, bis die Haut Blasen wirft und oben dunkel wird.',{at:'16:40',t:12,adj:'Im Buch: 20 Minuten im Ofen und 6 bis 8 Minuten Grill. Der Airfryer ist schneller, die Zeit ist ein Richtwert. Ab Minute 10 nachsehen.'}],['Joghurt in der Schale verstreichen und in der Mitte eine Mulde drücken.'],['Heiße Tomaten mit der ganzen Flüssigkeit in die Mulde geben. Blätter der übrigen 3 Oreganostängel und Isot Biber darüber.'],['Sofort mit Brot servieren.']]},
+  {id:'c-hack',d:9,n:'Hackbällchen warm halten',s:'Nach der Bescherung wieder erhitzen',g:['Herd'],
+   st:[['Herd wieder einschalten und die Hackbällchen zugedeckt langsam erhitzen, bis die Sauce blubbert.',{at:'15:45'}],['Auf kleinster Stufe warm halten und ab und zu rühren.']]},
+  {id:'c-butter',d:7,s:'Vom Vortag nehmen, mit Brot auf den Tisch',g:['Kühlschrank'],
+   i:['Fertige Schwarzknoblauch-Butter','Sauerteigbrot'],
+   st:[['Butter aus dem Kühlschrank nehmen, damit sie streichfähig wird.',{at:'16:15'}],['Brot in Scheiben schneiden.'],['Beides auf den Tisch stellen.']]}
+ ]},
+ anrichten:{back:'feier',c:'#f5c9c3',f:'#561224',t:'Anrichten',who:'Team A und Team B helfen mit',at:'16:40',done:['Es ist angerichtet','Frohe Weihnachten, Familie Tabarelli!'],
+  notes:[['Warum dieser Schritt','Diese Gerichte schmecken am besten, wenn sie erst kurz vor dem Essen fertig werden. Team C steht dann noch an Ofen und Airfryer.'],['Dinner','Ca. 17:00 kommt alles gleichzeitig auf den Tisch.']],
+  cards:[
+  {id:'z-tisch',n:'Tisch decken',s:'Für 8 Erwachsene und 1 Kind',g:[],st:[['Teller, Besteck, Gläser und Servietten für *9* aufdecken.'],['Untersetzer für heiße Formen und Vorlegelöffel für *9 Gerichte* verteilen.'],['Wasser und Getränke auf den Tisch.']]},
+  {id:'z-blumen',d:6,s:'Alles mischen',g:[],i:['Gerösteter Blumenkohl','Rohe Blumenkohlraspel (Kühlschrank)','Gehackte Kräuter (Kühlschrank)','Granatapfelkerne und Pistazien','Zitronen-Öl mit Kreuzkümmel'],
+   st:[['Alles in einer großen Schüssel vorsichtig durchheben.'],['Abschmecken und auf einer Platte anrichten.']]},
+  {id:'z-aub',d:3,s:'Auf der Platte schichten',g:[],i:['Geröstete Auberginen','Curry-Joghurt (Kühlschrank)','Zwiebeln mit Mandeln','Kreuzkümmel und Koriander, zerstoßen','60 g Granatapfelkerne','1½ TL Limettenschale'],
+   st:[['Auberginenscheiben leicht überlappend auf eine große Platte legen.'],['Erst den Joghurt, dann die Zwiebeln und Mandeln daraufgeben.'],['Mit Kreuzkümmel, Koriander, Granatapfel und Limettenschale bestreuen.']]},
+  {id:'z-zucch',d:2,s:'Salsa darauf verteilen',g:[],i:['Gebackene Zucchini (8 Hälften)','Pinienkern-Salsa','Einige Oreganoblätter'],
+   h:'Die Zucchini sind lauwarm bis zimmerwarm gedacht. Wer sie wärmer mag, schiebt sie 5 Minuten in den Ofen, sobald der Lachs draußen ist.',
+   st:[['Zucchini auf eine Platte setzen.'],['Salsa darüberlöffeln, Oreganoblätter darüberstreuen.']]},
+  {id:'z-pueree',d:5,s:'Topping in die Mitte',g:[],i:['Püree auf der Platte (Kühlschrank)','Topping mit Frühlingszwiebeln und Bohnen'],
+   st:[['Topping in die Mitte vom Püree löffeln.'],['Die Zitronenschale ist nur Deko, sie wird nicht mitgegessen.']]},
+  {id:'z-hack',d:9,s:'Mit Oregano servieren',g:['Herd'],i:['Heiße Hackbällchen in Sauce','Etwas frischer Oregano'],
+   st:[['Prüfen, ob die Bällchen innen heiß sind.'],['Oregano unterrühren und in einer Schüssel oder im Topf servieren.']]},
+  {id:'z-kuchen',d:11,s:'Dessert, nach dem Dinner',g:['Kühlschrank'],i:['24 Riegel Schokokuchen'],
+   st:[['Riegel etwa 10 Minuten vor dem Servieren aus dem Kühlschrank nehmen.'],['Auf einem Teller stapeln. Den Rest wieder kalt stellen, er hält sich bis zu 1 Woche.']]}
+ ]}
+};
+
+/* ---------- Helfer ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app'),dock=$('#dock');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const tick='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.8 5L19 7"/></svg>';
+const ico=(d,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={back:'<path d="M15 5l-7 7 7 7"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',book:'<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',
+ Herd:'<path d="M4 10h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 12h4M8 6V3M13 6V3"/>',Ofen:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18M7 5.5h.01M11 5.5h.01M7 12h10v5H7z"/>',Airfryer:'<path d="M6 3h12l1 18H5zM8 12h8v5H8zM10 7h4"/>','Kühlschrank':'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 9h12M9 5v1.5M9 12v3"/>',
+ bowl:'<path d="M3 11h18a9 9 0 0 1-18 0zM9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>',gift:'<path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9C9 9 7 7.500 7 6s2-2.500 3.500-1S12 9 12 9s0-2.500 1.500-4S17 4.500 17 6s-2 3-5 3"/>',fork:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/>'};
+const kugel=(n,ok)=>`<span class="kugel ${ok?'ok':''}">${n||'+'}${tick}</span>`;
+
+/* ---------- Haken: sofort lokal, dann über alle Geräte ---------- */
+const st=load('wk.haken',{}),dirty=new Set(load('wk.offen',[]));let col=null,busy=false,sync='Haken sind auf diesem Gerät gespeichert.';
+const on=k=>!!st[k];
+const keys=(c,all)=>[...c.st.map((_,i)=>c.id+'.s'+i),...(all&&c.i?c.i.map((_,i)=>c.id+'.i'+i):[])];
+const cdone=c=>keys(c).every(on);
+const persist=()=>{save('wk.haken',st);save('wk.offen',[...dirty])};
+function put(k,v){v?st[k]=1:delete st[k];dirty.add(k);persist();flush()}
+async function flush(){
+ if(!col||busy)return;busy=true;
+ try{while(dirty.size){const k=dirty.values().next().value,v=on(k);await col.doc(k).set({on:v});if(on(k)===v)dirty.delete(k);persist()}
+ }catch(e){if(e?.code==='invalid_argument'||e?.code==='revoked'||e?.code==='not_granted'){col=null;setSync('Haken bleiben nur auf diesem Gerät.')}else setTimeout(flush,8000)}
+ busy=false;
+}
+function setSync(t){sync=t;const e=$('#sync');if(e)e.textContent=t}
+(async()=>{try{
+ const db=await window.claude?.use?.('db');if(!db)return;col=db.collection('haken');
+ col.onSnapshot(q=>{let ch=[];for(const d of q.docs){if(dirty.has(d.id))continue;const v=d.data()?.on===true;if(v!==on(d.id)){v?st[d.id]=1:delete st[d.id];ch.push(d.id)}}
+  if(ch.length){persist();ch.forEach(paint);refresh()}
+  if(!q.metadata.fromCache)setSync('Haken sind auf allen Geräten gleich.')},()=>{col=null;setSync('Haken bleiben nur auf diesem Gerät.')});
+ flush()}catch{}})();
+
+/* ---------- Ansichten ---------- */
+const openCards=new Set(load('wk.auf',[]));let cur='';
+const hashOf=()=>decodeURIComponent(location.hash.slice(1));
+function go(v){if(hashOf()===v)render();else location.hash=v}
+const topbar=(back,h)=>`<div class="top"><button class="back" data-go="${back}" aria-label="Zurück">${ico(I.back,26)}</button>${h}</div>`;
+
+function garland(){
+ let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,W=1200;let out='';
+ [['#0a2b1f',60,17],['#185a41',34,15],['#2c7a55',14,12]].forEach(([c,y0,len],l)=>{let d='';
+  for(let x=-10;x<=W+10;x+=5){const y=y0+Math.sin(x/W*Math.PI*3+l*.5)*18+Math.abs(Math.sin(x/W*Math.PI*3))*26;
+   for(const s of[-1,1]){const a=s*(1.0+rnd()*.5)+1.3-(s<0?.6:0),n=len*(1.6+rnd()*1.5);d+=`M${x} ${y.toFixed(1)}l${(Math.cos(a)*n).toFixed(1)} ${(Math.abs(Math.sin(a))*n+4).toFixed(1)}`}
+   d+=`M${x} ${y.toFixed(1)}l${(rnd()*16-8).toFixed(1)} -40`}
+  out+=`<path d="${d}" stroke="${c}" stroke-width="4" stroke-linecap="round" fill="none"/>`});
+ for(let i=0;i<13;i++){const x=40+i*93,y=52+rnd()*44;out+=`<g fill="#e0404a"><circle cx="${x}" cy="${y}" r="8"/><circle cx="${x+13}" cy="${y+6}" r="7" fill="#c92a37"/></g><circle cx="${x-2}" cy="${y-3}" r="2.200" fill="#fff"/>`}
+ return `<svg class="garland" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${out}</svg>`}
+
+const home=()=>`<div class="view home">${garland()}<div class="txt"><h1>Tabarellis Weihnachts&shy;küche</h1><p>Welcher Tag ist dran?</p><button class="pill" data-go="menue">${ico(I.book)}Menü und Buchseiten</button></div>
+<div class="hangs"><button class="hang" style="--s:clamp(96px,17vh,150px)" data-go="vorbereitung"><i></i><div class="ball b25"><div class="cap">25.</div><span>Vorbereitung</span></div></button><button class="hang" style="--s:clamp(130px,31vh,280px)" data-go="feier"><i></i><div class="ball b26"><div class="cap">26.</div><span>Tabarellis Weihnachtsfeier</span></div></button></div></div>`;
+
+const short={1:'Suppe',2:'Zucchini',3:'Auberginen',4:'Kirschtomaten',5:'Püree',6:'Blumenkohl',7:'Butter und Brot',8:'Kartoffeln',9:'Hackbällchen',10:'Lachs',11:'Schokokuchen'};
+function nowTeam(){const d=new Date();if(d.getMonth()!==11||d.getDate()!==26)return'';const m=d.getHours()*60+d.getMinutes();return m<705?'':m<845?'team-a':m<920?'team-b':m<930?'':m<1000?'team-c':m<1080?'anrichten':''}
+function teamCard(id){const v=VIEWS[id],all=v.cards.every(cdone);return `<button class="team" style="--c:${v.c};--f:${v.f||'#fff'};" data-go="${id}">${nowTeam()===id?'<span class="now">Jetzt dran</span>':''}<span class="at">ca. ${v.at}</span><span class="cap">${v.t}</span><b>${id==='anrichten'?'Alle, die Zeit haben':v.who}</b>
+<ul>${v.cards.filter(c=>c.d&&c.id!=='c-hack'&&c.id!=='z-kuchen').map(c=>`<li>${kugel(c.d,cdone(c))}${short[c.d]}</li>`).join('')}</ul><span class="go">${all?'Fertig':'Los geht’s'}${ico(I.go)}</span></button>`}
+const moment=(at,t,i)=>`<div class="moment"><span class="at">${at}</span><b>${t}</b>${ico(I[i],38)}</div>`;
+const party=()=>`<div class="view party">${topbar('',`<div><h1>Tabarellis Weihnachtsfeier</h1><p>Samstag, 26. Dezember. Wählt euer Team.</p></div>`)}
+<div class="track">${teamCard('team-a')}${moment('ca. 14:00','Suppe','bowl')}${teamCard('team-b')}${moment('ca. 15:15','Pause und Besche&shy;rung','gift')}${teamCard('team-c')}${teamCard('anrichten')}${moment('ca. 17:00','Dinner, danach Schoko&shy;kuchen','fork')}</div></div>`;
+
+const wer={1:'Team A erwärmt',2:'Team B',3:'Team A',4:'Team C',5:'Vorbereitung, Team B richtet an',6:'Team A',7:'Vorbereitung',8:'Confit am 25., dann Team B und C',9:'Vorbereitung, Team B erwärmt',10:'Team C',11:'Vorbereitung'};
+const mli=n=>{const d=DISH[n];return `<li>${kugel(n)}<div><b>${d.n}</b><small>${d.f}${n==7?'':'e Menge'}. ${wer[n]}</small></div><em>${d.p?'S. '+d.p:'Eigenes Rezept'}</em></li>`};
+const menue=()=>`<div class="view menu">${topbar('','<h1>Das Menü</h1>')}<h2>Vorspeise, ca. 14:00</h2><ul>${mli(1)}</ul><h2>Dinner, ca. 17:00</h2><ul class="g">${[2,3,4,5,6,7,8,9,10].map(mli).join('')}</ul><h2>Dessert</h2><ul>${mli(11)}</ul></div>`;
+
+function card(c){const d=DISH[c.d]||{},n=c.n||d.n,op=openCards.has(c.id);
+ const chk=(k,cls,h)=>`<button class="${cls}" role="checkbox" aria-checked="${on(k)}" data-k="${k}"><span class="box">${tick}</span><span class="t">${h}</span></button>`;
+ return `<article class="card ${op?'open':''}" id="${c.id}"><button class="head" aria-expanded="${op}" data-open="${c.id}">${kugel(c.d,cdone(c))}<div><h3>${n}</h3><p>${c.s}</p><div class="meta">${c.g.map(g=>`<span>${ico(I[g],19)}${g}</span>`).join('')}${d.p?`<span>${ico(I.book,19)}Seite ${d.p}</span>`:''}<span class="cnt"></span></div></div><span class="tg"></span></button>
+<div class="fold"><div>
+${c.d?`<div class="factor"><span class="cap">${d.f}</span><p>${d.b}${d.p?` Rezept auf <b>Seite ${d.p}</b>. ${d.f==='1-fach'?'':'Alle Mengen hier sind schon umgerechnet.'}`:''}</p></div>`:''}
+<div class="cols" ${c.i?'':'style="grid-template-columns:1fr"'}>${c.i?`<div class="ing"><h4>Zutaten</h4><ul>${c.i.map((x,i)=>`<li>${chk(c.id+'.i'+i,'',md(x))}</li>`).join('')}</ul>${c.e?`<p class="gear"><b>Ihr braucht:</b> ${esc(c.e)}</p>`:''}</div>`:''}
+<div><h4>Schritt für Schritt</h4><ol class="steps">${c.st.map(([t,o={}],i)=>{const k=c.id+'.s'+i;return `<li>${chk(k,'st',(o.at?`<span class="at">ca. ${o.at}</span> `:'')+md(t))}${o.adj?`<p class="adj"><b>Anders als im Buch.</b> ${esc(o.adj)}</p>`:''}${o.t?`<button class="pill tm" data-t="${k}" data-min="${o.t}">${ico(I.clock,20)}<span>${o.t} Min. starten</span></button>`:''}</li>`}).join('')}</ol></div></div>
+${c.h?`<p class="hint">${esc(c.h)}</p>`:''}<button class="pill next" data-next="${c.id}">Zuklappen und weiter${ico(I.go,20)}</button></div></div></article>`}
+
+function work(id){const v=VIEWS[id];return `<div class="view work" style="--c:${v.c};--f:${v.f||'#fff'};--bf:${v.f||'#fff'}"><aside class="rail">${topbar(v.back,`<span class="start">${v.at?'Start ca. '+v.at:''}</span>`)}<div><h1>${v.t}</h1><p class="who">${v.who}</p></div>
+<div><p id="cnt" style="font-weight:600;margin-bottom:8px"></p><div class="bar"><i id="bar"></i></div></div><details class="tips" ${innerWidth>959?'open':''}><summary>Gut zu wissen</summary>${v.notes.map(([h,t])=>`<div class="note"><h2>${h}</h2><p>${t}</p></div>`).join('')}</details>
+<div class="foot"><button class="reset" data-reset="${id}">Haken zurücksetzen</button><span id="sync">${sync}</span></div></aside>
+<main class="list">${v.cards.map(card).join('')}<section class="donebox" id="done" hidden><h2>${v.done[0]}</h2><p>${v.done[1]}</p><button class="pill" data-go="${v.back}">Zur Übersicht${ico(I.go,20)}</button></section></main></div>`}
+
+function render(){const v=hashOf();cur=v;document.body.style.background=v==='feier'?'var(--fir)':VIEWS[v]?'var(--ice)':'var(--red)';
+ app.innerHTML=v==='feier'?party():v==='menue'?menue():VIEWS[v]?work(v):home();refresh();paintTimers();scrollTo(0,0)}
+function paint(k){const b=$(`[data-k="${k}"]`);if(b)b.setAttribute('aria-checked',on(k))}
+function refresh(){const v=VIEWS[cur];if(!v){if(cur==='feier'){const y=scrollY;app.innerHTML=party();$('.view').style.animation='none';scrollTo(0,y)}return}
+ let n=0;for(const c of v.cards){const e=document.getElementById(c.id),ks=keys(c),z=ks.filter(on).length,ok=z===ks.length;n+=ok;$('.cnt',e).textContent=ok?'Fertig':z?`${z} von ${ks.length} Schritten`:`${ks.length} Schritte`;$('.kugel',e).classList.toggle('ok',ok)}
+ $('#cnt').textContent=`${n} von ${v.cards.length} fertig`;$('#bar').style.width=n/v.cards.length*100+'%';$('#done').hidden=n<v.cards.length}
+function setOpen(id,o){o?openCards.add(id):openCards.delete(id);save('wk.auf',[...openCards]);const e=document.getElementById(id);if(!e)return;e.classList.toggle('open',o);$('.head',e).setAttribute('aria-expanded',o)}
+function snow(e){for(let i=0;i<16;i++){const s=document.createElement('i'),a=i/16*6.283,r=60+i%4*22;s.className='fl';s.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--h:${['#a91d2c','#2c7a55','#e9bd7c','#f5c9c3'][i%4]}`;e.append(s);setTimeout(()=>s.remove(),950)}}
+
+/* ---------- Timer ---------- */
+let timers=load('wk.timer',[]),ac,lastBeep=0;
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+function wake(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}keepOn()}
+let wl;async function keepOn(){try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch{}}
+function beep(){if(!ac)return;[0,.22,.44].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.frequency.value=[784,988,1175][i];g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.5,a+.02);g.gain.exponentialRampToValueAtTime(.0001,a+.5);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+.55)})}
+function dockDraw(){dock.innerHTML=timers.map(t=>`<div class="run-t" data-id="${t.id}"><b></b><span>${esc(t.label)}</span><button data-plus="${t.id}">+5</button><button data-stop="${t.id}" aria-label="Timer beenden">✕</button></div>`).join('');save('wk.timer',timers);paintTimers()}
+function paintTimers(){const now=Date.now();let ring=false;
+ for(const t of timers){const s=Math.max(0,Math.ceil((t.end-now)/1000)),e=$(`[data-id="${t.id}"]`,dock);if(!s&&now-t.end<120000)ring=true;if(e){const x=s?fmt(s):'Fertig!',b=$('b',e);if(b.textContent!==x)b.textContent=x;e.classList.toggle('end',!s)}}
+ for(const b of $$('.tm')){const t=timers.find(t=>t.id===b.dataset.t),s=t&&Math.max(0,Math.ceil((t.end-now)/1000)),x=t?(s?'Noch '+fmt(s):'Zeit ist um'):`${b.dataset.min} Min. starten`,l=$('span',b);b.classList.toggle('run',!!t);if(l.textContent!==x)l.textContent=x}
+ if(ring&&now-lastBeep>2500){lastBeep=now;beep()}}
+function startT(id,min){if(timers.some(t=>t.id===id))return;let label='Timer';for(const v of Object.values(VIEWS))for(const c of v.cards)if(id.startsWith(c.id+'.'))label=(c.n||short[c.d])+`, ${min} Min.`;timers.push({id,label,end:Date.now()+min*60000});dockDraw()}
+setInterval(paintTimers,500);
+
+/* ---------- Bedienung ---------- */
+let armed;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wake();const d=b.dataset;
+ if('go'in d)go(d.go);
+ else if(d.open)setOpen(d.open,!openCards.has(d.open));
+ else if(d.k){const v=!on(d.k),c=VIEWS[cur]?.cards.find(c=>d.k.startsWith(c.id+'.')),was=cdone(c);put(d.k,v);paint(d.k);refresh();if(!was&&cdone(c))snow(b.closest('.card'))}
+ else if(d.t)startT(d.t,+d.min);
+ else if(d.stop){timers=timers.filter(t=>t.id!==d.stop);dockDraw()}
+ else if(d.plus){const t=timers.find(t=>t.id===d.plus);t.end=Math.max(t.end,Date.now())+300000;dockDraw()}
+ else if(d.next){const cs=VIEWS[cur].cards,i=cs.findIndex(c=>c.id===d.next),n=cs.slice(i+1).find(c=>!cdone(c))||cs.find(c=>!cdone(c)&&c.id!==d.next);setOpen(d.next,false);const n2=n?.id||(cdone(cs[i])?'done':d.next);if(n)setOpen(n.id,true);setTimeout(()=>document.getElementById(n2)?.scrollIntoView({behavior:'smooth',block:'start'}),520)}
+ else if(d.reset){if(armed!==b){armed=b;b.textContent='Wirklich alle löschen? Nochmal tippen';setTimeout(()=>{if(armed===b){armed=null;b.textContent='Haken zurücksetzen'}},4000)}
+  else{armed=null;b.textContent='Haken zurücksetzen';for(const c of VIEWS[d.reset].cards)for(const k of keys(c,1))if(on(k)){delete st[k];dirty.add(k);paint(k)}persist();flush();refresh()}}
+});
+addEventListener('hashchange',render);matchMedia('(min-width:960px)').addEventListener('change',e=>{const t=$('.tips');if(t)t.open=e.matches});addEventListener('online',flush);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){paintTimers();flush();keepOn()}});
+render();dockDraw();
+}
+</script>
+</body>
+</html>
