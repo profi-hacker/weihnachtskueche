@@ -228,7 +228,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 /* ---------- Inhalt ----------
    Schritt: [Text, {t:Timer-Minuten, at:Startzeit, adj:Abweichung vom Buch}]   *so* wird fett */
 const DISH={
- 1:{n:'Zucchini-Erbsen-Suppe',p:65,f:'1-fach',b:'Buch: für 8 Personen'},
+ 1:{n:'Zucchini-Erbsen-Suppe',p:65,f:'1-fach',b:'Buch: für 8 Personen.'},
  2:{n:'Gefüllte Zucchini mit Pinienkern-Salsa',p:72,f:'2-fach',b:'Buch: 4 Hälften. Wir machen 8 Hälften.'},
  3:{n:'Geröstete Auberginen mit Curry-Joghurt',p:78,f:'1,5-fach',b:'Buch: für 4 Personen. Wir machen es für etwa 6.'},
  4:{n:'Heiße Kirschtomaten auf kaltem Joghurt',p:82,f:'1,5-fach',b:'Buch: für 4 Personen. Wir machen es für etwa 6.'},
@@ -539,7 +539,7 @@ render();dockDraw();
 <script>
 /* Beim Öffnen und beim Zurückkehren prüfen, ob es eine neuere Version gibt. Haken und Timer bleiben erhalten. */
 {
-const VERSION='acecf5b1b5';let start=true,busy=false;
+const VERSION='bff76d2647';let start=true,busy=false;
 const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 if(new URLSearchParams(location.search).has('v'))history.replaceState(null,'',location.pathname+location.hash);
 const y=mem('wk.y');if(y){mem('wk.y',null);requestAnimationFrame(()=>scrollTo(0,+y))}
