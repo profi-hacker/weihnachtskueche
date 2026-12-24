@@ -155,6 +155,26 @@ ul,ol{list-style:none;margin:0;padding:0}
 .run-t.end button{background:#fff;color:var(--red)}
 @keyframes ring{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
 
+/* Küchenhilfe */
+#ask{position:fixed;z-index:19;right:16px;bottom:16px;background:var(--fir);color:#fff;box-shadow:0 8px 26px #0005;min-height:54px;border-radius:27px}
+#ask[hidden],#chat[hidden]{display:none}
+.hilfe #dock{bottom:82px}.hilfe .list{padding-bottom:200px}.hilfe .party{padding-bottom:88px}
+#chat{position:fixed;z-index:30;right:0;top:0;height:var(--vh,100dvh);width:min(460px,100vw);background:var(--ice);color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:-12px 0 40px #2a0a1060;animation:rein .4s var(--ease)}
+@keyframes rein{from{transform:translateX(60px);opacity:0}}
+#chat header{background:var(--fir);color:#fff;padding:14px 14px 14px 20px;display:flex;align-items:center;gap:8px}
+#chat header h2{font-size:26px;flex:1}
+#chat header button{min-height:44px;min-width:44px;font-weight:600;padding:0 10px;text-align:center}
+#log{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.msg{max-width:90%;padding:11px 16px;border-radius:18px;line-height:1.45;overflow-wrap:anywhere;display:grid;gap:8px}
+.msg.ich{align-self:flex-end;background:var(--red);color:#fff}.msg.ki{align-self:flex-start;background:#fff}
+.msg ul{list-style:disc;padding-left:20px;display:grid;gap:4px}
+.msg.warte{color:var(--mute)}.msg.fehler{background:var(--pink);color:var(--wine)}
+.bsp{display:grid;gap:8px;justify-items:start}.bsp button{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:9px 16px;min-height:44px;line-height:1.3}
+#frage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;align-items:end}
+#frage textarea{font:inherit;color:inherit;background:var(--ice);border:1.5px solid #cfa9a6;border-radius:18px;padding:10px 15px;resize:none;height:76px}
+#frage .pill{background:var(--red);color:#fff;padding:0 18px}
+#frage small{grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.3}
+
 /* Menükarte */
 .menu{min-height:100vh;min-height:100dvh;padding:clamp(20px,4vh,44px) clamp(76px,7vw,96px);display:grid;align-items:center;position:relative;color:var(--ink)}
 .menu>.back{position:absolute;left:18px;top:20px;color:#fff;z-index:5}
@@ -197,6 +217,12 @@ ul,ol{list-style:none;margin:0;padding:0}
 <body>
 <div id="app"></div>
 <div id="dock" aria-live="polite"></div>
+<button id="ask" class="pill" data-chat="auf" hidden></button>
+<section id="chat" role="dialog" aria-label="Küchenhilfe" hidden>
+<header><h2>Küchenhilfe</h2><button data-chat="neu">Neu</button><button data-chat="zu" aria-label="Schließen">✕</button></header>
+<div id="log"></div>
+<form id="frage"><textarea aria-label="Deine Frage" placeholder="Was ist passiert?" maxlength="1500" enterkeyhint="send"></textarea><button class="pill" type="submit">Fragen</button><small>Antworten kommen von einer KI und können falsch sein.</small></form>
+</section>
 <script>
 {
 /* ---------- Inhalt ----------
@@ -232,6 +258,11 @@ const VIEWS={
    e:'Sehr großer Topf mit Deckel (oder zwei Töpfe), große Pfanne, Mixer, große Schüssel',
    h:'Für die Auberginen, Zucchini und den Blumenkohl braucht ihr morgen noch 4 kleine Zwiebeln und frischen Oregano. Also nicht alles aufbrauchen.',
    st:[['Zwiebeln, Knoblauch und Oregano vorbereiten und *halbieren*: eine Hälfte für die Sauce, eine für die Bällchen.'],['Sauce: *4 EL Öl* im großen Topf erhitzen. Die erste Hälfte Zwiebeln, Knoblauch und Oregano weich dünsten, ohne dass sie braun wird.',{t:10}],['Tomaten, *500 ml Brühe*, *1 TL Salz* und Pfeffer dazu. Bei mittlerer Hitze eindicken lassen, ab und zu rühren. Bei doppelter Menge kann es etwas länger dauern.',{t:15}],['Weißbrot im Mixer fein zerkleinern.'],['Hack, Brotbrösel, Ricotta, Parmesan, Eier, Petersilie, *1½ TL Salz*, Pfeffer und die zweite Hälfte Zwiebeln, Knoblauch und Oregano mit den Händen gut mischen.'],['*24 bis 28 Bällchen* formen.'],['In der Pfanne in *4 Portionen* rundum anbraten, etwa 8 Minuten pro Portion und je *1 EL Öl*.',{t:8}],['Bällchen vorsichtig in die Sauce legen. Mit der übrigen Brühe auffüllen, bis sie fast bedeckt sind. Reicht sie nicht, Wasser nehmen.'],['Deckel drauf und bei kleiner bis mittlerer Hitze köcheln.',{t:30}],['Deckel ab, Hitze etwas höher und die Sauce einkochen, bis sie dick wie Pastasauce ist.'],['Vom Herd nehmen und durchziehen lassen.',{t:10}],['In flachen Behältern abkühlen lassen und spätestens nach 2 Stunden in den Kühlschrank stellen.'],['Etwas Oregano zum Bestreuen für morgen aufheben.']]},
+  {id:'v-suppe',d:1,s:'Kochen, pürieren und kalt stellen',g:['Herd','Kühlschrank'],
+   i:['*6* Zucchini (1,3 kg)','*1* Knoblauchknolle','*500 g* TK-Erbsen','*50 g* Basilikumblätter','*1 l* Gemüsebrühe','*500 ml* Wasser','*5 EL* Olivenöl','*2 TL* Salz','Schwarzer Pfeffer'],
+   e:'Sehr großer Topf, Stabmixer oder Mixer, große Dosen mit Deckel',
+   h:'Die 4 großen Zucchini für Team B morgen nicht mitverwenden. Feta und Zitronenschale kommen erst morgen beim Servieren auf die Suppe.',
+   st:[['Knoblauchzehen ablösen und schälen, aber *ganz lassen*. Zucchini in *3 cm dicke Scheiben* schneiden, Basilikumblätter abzupfen.'],['*5 EL Öl* im großen Topf bei mittlerer bis hoher Hitze erhitzen. Knoblauch 2 bis 3 Minuten braten, bis er Farbe annimmt. Dabei rühren.'],['Zucchini, *2 TL Salz* und reichlich Pfeffer dazu. Unter ständigem Rühren braten, bis sie bräunen.',{t:3}],['*1 l Brühe* und *500 ml Wasser* angießen und bei starker Hitze aufkochen.'],['Kochen, bis die Zucchini weich, aber noch grün sind.',{t:7}],['Die gefrorenen Erbsen dazugeben und *1 Minute* rühren.'],['Basilikum hinein, den Topf *sofort vom Herd nehmen* und glatt pürieren. So bleibt die Suppe leuchtend grün.'],['Auf flache Dosen verteilen, damit sie schnell abkühlt, dann abgedeckt in den Kühlschrank stellen.']]},
   {id:'v-pueree',d:5,s:'Püree und Topping komplett machen',g:['Herd','Kühlschrank'],
    i:['*500 g* TK Dicke Bohnen','*2 große* reife Avocados (ca. 380 g Fruchtfleisch)','*2* Bio-Zitronen (2 lange Streifen Schale, 3 EL Saft)','*8 EL* Olivenöl','*4* Frühlingszwiebeln, in dünnen Scheiben','Salz'],
    e:'Topf, Sieb, Mixer, kleine Pfanne, Frischhaltefolie, 2 Dosen',
@@ -241,7 +272,7 @@ const VIEWS={
    e:'Schüssel, Gabel, Frischhaltefolie',
    st:[['Schwarzen Knoblauch schälen und mit der Gabel zu Paste zerdrücken.'],['Mit der weichen Butter und dem Salz glatt verrühren.'],['Abschmecken, nach Belieben Zitronenschale oder Thymian dazu.'],['In Folie zur Rolle formen oder in ein Schälchen füllen und kalt stellen.']]},
   {id:'v-morgen',n:'Für morgen bereitlegen',s:'Kleine Dinge, die sonst mittags fehlen',g:[],
-   st:[['Eingefrorenes Brot herausnehmen. Team B braucht 2 Scheiben Sauerteigbrot für die Zucchini.'],['Backpapier prüfen, es werden etwa 6 Bögen gebraucht.'],['Platten und Schalen für 9 Gerichte herausstellen, dazu Suppenschalen und Löffel.'],['Prüfen, ob die Form für die Kirschtomaten in den Airfryer passt.'],['Klären, ob zur Suppe auch Feta und Zitrone mitkommen.'],['Buch, iPad und Ladekabel in die Küche legen.'],['Lachs an die kälteste Stelle im Kühlschrank legen, meist ganz unten über dem Gemüsefach. Prüfen, ob er mindestens bis *26.12.* haltbar ist.']]}
+   st:[['Eingefrorenes Brot herausnehmen. Team B braucht 2 Scheiben Sauerteigbrot für die Zucchini.'],['Backpapier prüfen, es werden etwa 6 Bögen gebraucht.'],['Platten und Schalen für 9 Gerichte herausstellen, dazu Suppenschalen und Löffel.'],['Prüfen, ob die Form für die Kirschtomaten in den Airfryer passt.'],['Nachsehen, ob für die Suppe *200 g Feta* und *1 Bio-Zitrone* da sind.'],['Buch, iPad und Ladekabel in die Küche legen.'],['Lachs an die kälteste Stelle im Kühlschrank legen, meist ganz unten über dem Gemüsefach. Prüfen, ob er mindestens bis *26.12.* haltbar ist.']]}
  ]},
  'team-a':{back:'feier',c:'#a91d2c',t:'Team A',who:'Dani und Laura',at:'12:30',done:['Team A ist fertig','Suppe genießen. Danach übernimmt Team B die Küche, ca. 14:30.'],
   notes:[['Zu zweit aufteilen','Eine Person macht die Auberginen und den Joghurt. Die andere macht den Blumenkohl, die Kräuter und die Granatäpfel.'],['Ofen','Zuerst die Auberginen auf zwei Blechen bei 220 °C, direkt danach der Blumenkohl bei 200 °C.'],['Übergabe','Auberginen und Blumenkohl werden erst kurz vor dem Dinner angerichtet.']],
@@ -254,8 +285,8 @@ const VIEWS={
    i:['*1 großer und 1 kleiner* Blumenkohl (ca. 1,2 kg)','*2 kleine* Zwiebeln, in groben Ringen (ca. 200 g)','*8 EL* Olivenöl','*40 g* Petersilie','*15 g* Minze','*15 g* Estragon','*120 g* Granatapfelkerne','*60 g* Pistazienkerne','*1½ TL* gemahlener Kreuzkümmel','*gut 2 EL* Zitronensaft','Salz'],
    e:'Grobe Reibe, 1 Blech, Backpapier, 2 Schüsseln, kleine Pfanne',
    st:[['Ein Drittel vom Blumenkohl (*ca. 400 g*) roh in eine Schüssel raspeln. Abgedeckt kalt stellen.'],['Den Rest in *3 cm große Röschen* teilen. Zarte Blätter mitverwenden.'],['Röschen, Blätter und Zwiebelringe mit *3 EL Öl* und *knapp ½ TL Salz* mischen und auf ein Blech mit Backpapier geben.'],['Granatäpfel entkernen: *120 g* für den Salat, *60 g* für die Auberginen.'],['Pistazien ohne Fett kurz rösten und grob hacken.'],['Sobald die Auberginen draußen sind: Blumenkohl bei *200 °C Umluft* rösten, bis er gar und goldbraun ist.',{at:'13:35',t:20}],['Petersilie, Minze und Estragon grob hacken und abgedeckt kalt stellen.'],['Zitronensaft pressen und mit *5 EL Öl*, Kreuzkümmel und *knapp ½ TL Salz* verrühren.'],['Blumenkohl aus dem Ofen nehmen und bei Zimmertemperatur abkühlen lassen. Gemischt wird erst kurz vor dem Dinner.',{adj:'So empfiehlt es auch das Buch: geröstet hält er 4 bis 6 Stunden, gemischt wird direkt vor dem Servieren.'}]]},
-  {id:'a-suppe',d:1,s:'Ist schon gekocht, nur erwärmen und servieren',g:['Herd'],
-   i:['Fertige Suppe (wird mitgebracht)','*200 g* Feta','*1* Bio-Zitrone (1 TL Schale)','Etwas Olivenöl','Schwarzer Pfeffer'],
+  {id:'a-suppe',d:1,s:'Vom Vortag nehmen, erwärmen und servieren',g:['Herd'],
+   i:['Fertige Suppe vom Vortag (Kühlschrank)','*200 g* Feta','*1* Bio-Zitrone (1 TL Schale)','Etwas Olivenöl','Schwarzer Pfeffer'],
    e:'Großer Topf, Suppenschalen und Löffel für 9',
    h:'Die Buchmenge ist für 8 Personen. Für 8 Erwachsene und 1 Kind also etwas kleinere Portionen schöpfen.',
    st:[['Suppe bei mittlerer Hitze langsam erwärmen und öfter rühren. *Heiß machen, aber nicht kochen lassen*, sonst verliert sie das Grün.',{at:'13:40'}],['Feta in 1 bis 2 cm große Stücke bröckeln, *1 TL Zitronenschale* abreiben.'],['Abschmecken, wenn nötig nachsalzen.'],['Auf 9 Schalen verteilen. Feta, Zitronenschale, eine kräftige Prise Pfeffer und etwas Olivenöl darüber.'],['Servieren.',{at:'14:00'}]]}
@@ -428,6 +459,8 @@ setInterval(paintTimers,500);
 let armed;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wake();const d=b.dataset;
  if('go'in d)go(d.go);
+ else if(d.chat){if(d.chat==='neu'){ctl?.abort();ctl=null;$('.pill',frage).textContent='Fragen';verlauf=[];save('wk.chat',verlauf);chatDraw()}else chatAuf(d.chat==='auf')}
+ else if(d.bsp)fragen(d.bsp);
  else if(d.open)setOpen(d.open,!openCards.has(d.open));
  else if(d.k){const v=!on(d.k),c=VIEWS[cur]?.cards.find(c=>d.k.startsWith(c.id+'.')),was=cdone(c);put(d.k,v);paint(d.k);refresh();if(!was&&cdone(c))snow(b.closest('.card'))}
  else if(d.t)startT(d.t,+d.min);
@@ -437,6 +470,67 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.reset){if(armed!==b){armed=b;b.textContent='Wirklich alle löschen? Nochmal tippen';setTimeout(()=>{if(armed===b){armed=null;b.textContent='Haken zurücksetzen'}},4000)}
   else{armed=null;b.textContent='Haken zurücksetzen';for(const c of VIEWS[d.reset].cards)for(const k of keys(c,1))if(on(k)){delete st[k];dirty.add(k);paint(k)}persist();flush();refresh()}}
 });
+/* ---------- Küchenhilfe: Fragen an Claude, nur in der Claude-Fassung ---------- */
+let ask=null,ctl=null,verlauf=load('wk.chat',[]);
+const chat=$('#chat'),log=$('#log'),frage=$('#frage'),feld=$('textarea',frage),askBtn=$('#ask');
+const rein=s=>String(s).replace(/&shy;/g,'').replace(/\*/g,'');
+const REGELN=`Du bist die Küchenhilfe in der Koch-App von Familie Tabarelli. Du beantwortest Fragen von Hobbyköchen, die gerade mitten im Kochen sind.
+So antwortest du:
+- Auf Deutsch, per Du, kurz: meist 2 bis 6 Sätze. Der erste Satz sagt, was jetzt zu tun ist.
+- Bei zu viel, zu wenig oder falscher Zutat: sag, ob es schlimm ist, wie man es rettet, mit konkreten Mengen, und was das für die nächsten Schritte bedeutet.
+- Die Mengen unten sind schon auf unsere Personenzahl umgerechnet. Rechne nicht noch einmal mit dem Faktor.
+- Läden sind zu. Schlage nur vor, was im Haus ist (Zutaten unten) oder in fast jeder Küche steht. Fehlt etwas für ein anderes Gericht, wenn man es jetzt verbraucht, sag das dazu.
+- Bei Verspätung: nenne die neue Reihenfolge. Achte darauf, dass es nur einen Ofen mit zwei Blechen, einen Herd und einen Airfryer gibt. Uhrzeiten immer mit "ca.".
+- Fehlt dir eine Angabe, ohne die der Rat falsch sein könnte, frag genau eine Sache nach.
+- Es isst ein Kind mit. Sei bei Allergien, rohem Hack, Ei, Fisch und zu lange ungekühltem Essen vorsichtig und rate im Zweifel ab. Behaupte nie, etwas sei allergenfrei.
+- Erfinde nichts über das Kochbuch. Steht etwas nicht unten, sag, dass es dein allgemeiner Rat ist, oder nenne die Buchseite zum Nachsehen.
+- Nur einfacher Text. Erlaubt sind **fett** und Zeilen, die mit "- " beginnen. Keine Überschriften, keine Tabellen.
+- Du kannst in der App nichts abhaken und keine Timer stellen.`;
+const wissen=()=>`ABLAUF
+25.12.: Vorbereitung. 26.12.: ca. 12:30 Team A (Dani und Laura), ca. 14:00 Suppe, ca. 14:30 Team B (Carola und HP), ca. 15:30 Bescherung, ca. 16:45 Team C (Philipp und Simon), ca. 17:40 Anrichten, ca. 18:00 Dinner, danach Dessert.
+Es essen 8 Erwachsene und 1 Kind. Dessert ist Schokokuchen und selbst gemachtes Erdbeereis. Das Eis ist vorbereitet und muss nur noch in den Ninja-Eismaker.
+
+REZEPTE UND AUFGABEN
+`+Object.values(VIEWS).map(v=>`\n=== ${v.t} (${v.who}${v.at?', Start ca. '+v.at:''}) ===\n`+v.notes.map(n=>n.join(': ')).join('\n')+'\n'+v.cards.map(c=>{const d=DISH[c.d]||{};
+ return `\n# ${rein(c.n||d.n)}: ${c.s}\n`+(c.d?`Menge: ${d.f}. ${d.b}${d.p?' Buchseite '+d.p+'.':''}\n`:'')+(c.i?`Zutaten: ${c.i.map(rein).join('; ')}\n`:'')+(c.e?`Geräte: ${c.e}\n`:'')+c.st.map(([t,o={}],i)=>`${i+1}. ${o.at?'(ca. '+o.at+') ':''}${rein(t)}${o.t?` [Timer ${o.t} Min.]`:''}${o.adj?' [Anders als im Buch: '+o.adj+']':''}`).join('\n')+(c.h?`\nHinweis: ${c.h}`:'')}).join('\n')).join('\n');
+function lage(){const v=VIEWS[cur],z=[];
+ for(const w of Object.values(VIEWS))for(const c of w.cards){const ks=keys(c),n=ks.filter(on).length;if(n)z.push(`${w.t}, ${rein(c.n||DISH[c.d].n)}: ${n===ks.length?'fertig':'abgehakt sind Schritt '+ks.map((k,i)=>on(k)?i+1:0).filter(Boolean).join(', ')}`)}
+ const offen=v?v.cards.filter(c=>openCards.has(c.id)).map(c=>rein(c.n||DISH[c.d].n)):[];
+ return `Jetzt ist ${new Date().toLocaleString('de-DE',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Geöffnet: ${v?v.t:'Übersicht'}${offen.length?', aufgeklappt: '+offen.join(', '):''}.
+Abgehakt: ${z.join(' | ')||'noch nichts'}.
+Timer: ${timers.map(t=>`${t.label} (noch ${fmt(Math.max(0,Math.ceil((t.end-Date.now())/1000)))})`).join(', ')||'keine'}.`}
+const antwort=t=>{let o='',l=false;for(const z of t.split(/\n+/)){const x=esc(z.replace(/^#+\s*/,'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),m=x.match(/^\s*[-•]\s+(.*)/);if(!x.trim())continue;if(!!m!==l){o+=m?'<ul>':'</ul>';l=!!m}o+=m?`<li>${m[1]}</li>`:`<p>${x}</p>`}return o+(l?'</ul>':'')};
+const BSP={'':['Eine Zutat fehlt. Was kann ich stattdessen nehmen?','Ich habe zu viel Salz drin. Was jetzt?','Wir sind 20 Minuten zu spät. Was machen wir zuerst?'],
+ vorbereitung:['Der Kuchen wird nicht fest. Was tun?','Die Sauce der Hackbällchen ist zu dünn.','Ich habe zu viel Salz in den Hackbällchen.'],
+ 'team-a':['Die Auberginen werden nicht braun.','Ich habe zu viel Curry im Joghurt.','Wir sind 20 Minuten zu spät. Was machen wir zuerst?'],
+ 'team-b':['Die Füllung der Zucchini ist zu nass.','Die Kartoffeln sind zu weich geworden.','Die Hackbällchen sind angebrannt. Was jetzt?'],
+ 'team-c':['Woran sehe ich, dass der Lachs fertig ist?','Ich habe zu viel Harissa an den Kartoffeln.','Wir sind 20 Minuten zu spät. Was machen wir zuerst?']};
+const blase=(cls,h)=>{const e=document.createElement('div');e.className='msg '+cls;e.innerHTML=h;log.append(e);log.scrollTop=log.scrollHeight;return e};
+function chatDraw(){log.innerHTML='';blase('ki','<p>Etwas zu viel, zu wenig oder das Falsche erwischt? Ich kenne eure Rezepte und den Ablauf.</p>');
+ if(!verlauf.length){const e=document.createElement('div');e.className='bsp';e.innerHTML=(BSP[cur]||BSP['']).map(t=>`<button type="button" data-bsp="${esc(t)}">${esc(t)}</button>`).join('');log.append(e)}
+ for(const m of verlauf)blase(m.role==='user'?'ich':'ki',m.role==='user'?`<p>${esc(m.content)}</p>`:antwort(m.content))}
+function chatAuf(a){chat.hidden=!a;if(a){if(!ctl)chatDraw();log.scrollTop=log.scrollHeight;if(matchMedia('(hover:hover)').matches)feld.focus()}else{feld.blur();askBtn.focus({preventScroll:true})}}
+const FEHLER={rate_limited:'Gerade sind es zu viele Anfragen, oder das Claude-Kontingent ist aufgebraucht. Versuch es später noch einmal.',session_expired:'Bitte melde dich neu bei Claude an und frag dann noch einmal.',refused:'Darauf kann ich nicht antworten. Frag es bitte anders.',not_granted:'Claude wurde für diese Seite nicht erlaubt. Lade die Seite neu und tippe auf Erlauben.',sampling_disabled:'Claude ist für dieses Konto nicht verfügbar.'};
+async function fragen(t){t=t.trim();if(!t||!ask||ctl)return;
+ if(!verlauf.length)$('.bsp',log)?.remove();
+ $$('.fehler',log).forEach(e=>e.remove());
+ const alt=verlauf.slice(-12);feld.value='';const ich=blase('ich',`<p>${esc(t)}</p>`),e=blase('ki warte','<p>Ich denke kurz nach …</p>'),b=$('.pill',frage),mein=ctl=new AbortController();b.textContent='Stopp';
+ const zeige=x=>{const unten=log.scrollHeight-log.scrollTop-log.clientHeight<90;e.classList.remove('warte');e.innerHTML=antwort(x);if(unten)log.scrollTop=log.scrollHeight};
+ const merke=x=>{verlauf=[...verlauf,{role:'user',content:t},{role:'assistant',content:x}].slice(-40);save('wk.chat',verlauf)};
+ try{const {text,truncated}=await ask([{role:'user',content:REGELN+'\n\n'+wissen()},...alt,{role:'user',content:`${lage()}\n\nFrage: ${t}`}],{cache:false,signal:mein.signal,onText:({text})=>{if(ctl===mein)zeige(text)}});
+  if(ctl===mein){zeige(text+(truncated?'\n(Die Antwort wurde abgeschnitten. Frag einfach weiter.)':''));merke(text)}
+ }catch(x){if(ctl===mein){
+  if(x?.text&&x.code!=='refused'){zeige(x.text);merke(x.text)}else e.remove();
+  if(x?.code!=='cancelled')blase('ki fehler',`<p>${FEHLER[x?.code]||'Das hat nicht geklappt. Prüfe die Internetverbindung und frag noch einmal.'}</p>`);
+  if(!x?.text){ich.remove();feld.value||=t}}}
+ if(ctl===mein){ctl=null;b.textContent='Fragen'}}
+frage.addEventListener('submit',e=>{e.preventDefault();ctl?ctl.abort():fragen(feld.value)});
+feld.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!ctl)fragen(feld.value)}});
+chat.addEventListener('keydown',e=>{if(e.key==='Escape')chatAuf(false)});
+window.visualViewport?.addEventListener('resize',()=>{chat.style.setProperty('--vh',visualViewport.height+'px');log.scrollTop=log.scrollHeight});
+(async()=>{try{ask=await window.claude?.use?.('sample')||null}catch{}if(!ask)return;
+ askBtn.innerHTML=ico('<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/>')+'Küchenhilfe fragen';askBtn.hidden=false;document.body.classList.add('hilfe')})();
+
 addEventListener('hashchange',render);matchMedia('(min-width:960px)').addEventListener('change',e=>{const t=$('.tips');if(t)t.open=e.matches});addEventListener('online',flush);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){paintTimers();flush();keepOn()}});
 render();dockDraw();
@@ -445,7 +539,7 @@ render();dockDraw();
 <script>
 /* Beim Öffnen und beim Zurückkehren prüfen, ob es eine neuere Version gibt. Haken und Timer bleiben erhalten. */
 {
-const VERSION='dba2f49414';let start=true,busy=false;
+const VERSION='acecf5b1b5';let start=true,busy=false;
 const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 if(new URLSearchParams(location.search).has('v'))history.replaceState(null,'',location.pathname+location.hash);
 const y=mem('wk.y');if(y){mem('wk.y',null);requestAnimationFrame(()=>scrollTo(0,+y))}
