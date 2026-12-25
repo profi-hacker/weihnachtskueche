@@ -289,11 +289,11 @@ const VIEWS={
    i:['*1 großer und 1 kleiner* Blumenkohl (ca. 1,2 kg)','*2 kleine* Zwiebeln, in groben Ringen (ca. 200 g)','*8 EL* Olivenöl','*40 g* Petersilie','*15 g* Minze','*15 g* Estragon','*120 g* Granatapfelkerne','*60 g* Pistazienkerne','*1½ TL* gemahlener Kreuzkümmel','*gut 2 EL* Zitronensaft','Salz'],
    e:'Grobe Reibe, 1 Blech, Backpapier, 2 Schüsseln, kleine Pfanne',
    st:[['Ein Drittel vom Blumenkohl (*ca. 400 g*) roh in eine Schüssel raspeln. Abgedeckt kalt stellen.'],['Den Rest in *3 cm* große Röschen teilen. Zarte Blätter mitverwenden.'],['Röschen, Blätter und Zwiebelringe mit *3 EL* Öl und *knapp ½ TL* Salz mischen und auf ein Blech mit Backpapier geben.'],['Granatäpfel entkernen: *120 g* für den Salat, *60 g* für die Auberginen.'],['Pistazien ohne Fett kurz rösten und grob hacken.'],['Sobald die Auberginen draußen sind: Blumenkohl bei *200 °C Umluft* rösten, bis er gar und goldbraun ist.',{at:'13:35',t:20}],['Petersilie, Minze und Estragon grob hacken und abgedeckt kalt stellen.'],['Zitronensaft pressen und mit *5 EL* Öl, Kreuzkümmel und *knapp ½ TL* Salz verrühren.'],['Blumenkohl aus dem Ofen nehmen und bei Zimmertemperatur abkühlen lassen. Gemischt wird erst kurz vor dem Dinner.',{adj:'So empfiehlt es auch das Buch: geröstet hält er 4 bis 6 Stunden, gemischt wird direkt vor dem Servieren.'}]]},
-  {id:'a-suppe',d:1,s:'Vom Vortag nehmen, erwärmen und servieren',g:['Herd'],
+  {id:'a-suppe',d:1,s:'Vom Vortag nehmen, erwärmen, abschmecken und servieren',g:['Herd'],
    i:['Fertige Suppe vom Vortag (Kühlschrank)','*200 g* Feta','*1* Bio-Zitrone (1 TL Schale)','Etwas Olivenöl','Schwarzer Pfeffer'],
    e:'Großer Topf, Suppenschalen und Löffel für 9',
    h:'Die Buchmenge ist für 8 Personen. Für 8 Erwachsene und 1 Kind also etwas kleinere Portionen schöpfen.',
-   st:[['Suppe bei mittlerer Hitze langsam erwärmen und öfter rühren. Heiß machen, aber nicht kochen lassen, sonst verliert sie das Grün.',{at:'13:40'}],['Feta in *1 bis 2 cm* große Stücke bröckeln, *1 TL* Zitronenschale abreiben.'],['Abschmecken, wenn nötig nachsalzen.'],['Auf *9 Schalen* verteilen. Feta, Zitronenschale, eine kräftige Prise Pfeffer und etwas Olivenöl darüber.'],['Servieren.',{at:'14:00'}]]}
+   st:[['Suppe bei mittlerer Hitze langsam erwärmen und öfter rühren. Heiß machen, aber nicht kochen lassen, sonst verliert sie das Grün.',{at:'13:40'}],['Feta in *1 bis 2 cm* große Stücke bröckeln, *1 TL* Zitronenschale abreiben.'],['Suppe abschmecken: probieren und bei Bedarf mit Salz, Pfeffer und einem Spritzer Zitronensaft nachwürzen. Der Feta bringt auch noch Salz mit.'],['Auf *9 Schalen* verteilen. Feta, Zitronenschale, eine kräftige Prise Pfeffer und etwas Olivenöl darüber.'],['Servieren.',{at:'14:00'}]]}
  ]},
  'team-b':{back:'feier',c:'#2c7a55',t:'Team B',who:'Carola und HP',at:'14:30',done:['Team B ist fertig','Zeit für die Bescherung. Ca. 16:45 macht Team C weiter.'],
   notes:[['Zu zweit aufteilen','Eine Person macht die Zucchini. Die andere schält Kartoffeln und kümmert sich dann um Hackbällchen und Püree.'],['Vom Vortag','Hackbällchen, Püree und das Topping stehen im Kühlschrank.'],['Übergabe','Ofen aus. Kartoffeln offen stehen lassen. Während der Bescherung auch den Herd ausschalten.']],
@@ -543,7 +543,7 @@ render();dockDraw();
 <script>
 /* Beim Öffnen und beim Zurückkehren prüfen, ob es eine neuere Version gibt. Haken und Timer bleiben erhalten. */
 {
-const VERSION='ee756b2913';let start=true,busy=false;
+const VERSION='73216350a2';let start=true,busy=false;
 const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 if(new URLSearchParams(location.search).has('v'))history.replaceState(null,'',location.pathname+location.hash);
 const y=mem('wk.y');if(y){mem('wk.y',null);requestAnimationFrame(()=>scrollTo(0,+y))}
