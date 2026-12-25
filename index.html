@@ -245,7 +245,7 @@ const DISH={
 };
 const VIEWS={
  vorbereitung:{back:'',c:'#12402f',t:'Vorbereitung',who:'25. Dezember',done:['Alles vorbereitet','Morgen geht es ca. 12:30 mit Team A los.'],
-  notes:[['Gleich zum Start','250 g Butter aus dem Kühlschrank nehmen, sie muss für die Knoblauchbutter weich sein.'],['Gute Reihenfolge','Kuchen zuerst, er steht 2 bis 3 Stunden kalt. Das Confit gart allein im Ofen, während ihr die Hackbällchen macht.']],
+  notes:[['Gleich zum Start','250 g Butter aus dem Kühlschrank nehmen, sie muss für die Knoblauchbutter weich sein.'],['Gute Reihenfolge','Kuchen zuerst, er steht 2 bis 3 Stunden kalt. Das Confit gart allein im Ofen, während ihr die Hackbällchen macht. Direkt danach kommt die Knolle für die Knoblauchbutter hinein.']],
   cards:[
   {id:'v-kuchen',d:11,s:'Komplett machen und kalt stellen',g:['Herd','Kühlschrank'],
    i:['*200 g* Bitterschokolade, 70 %','*100 g* Bitterschokolade mit Minze','*120 g* Butter','*100 g* Agavendicksaft','*100 g* Rosinen','*2 EL* Apfelsaft','*170 g* Vollkornkekse','*100 g* Pistazienkerne','*1 kräftige Prise* Salz'],
@@ -270,10 +270,11 @@ const VIEWS={
    i:['*500 g* TK Dicke Bohnen','*2 große* reife Avocados (ca. 380 g Fruchtfleisch)','*2* Bio-Zitronen (2 lange Streifen Schale, 3 EL Saft)','*8 EL* Olivenöl','*4* Frühlingszwiebeln, in dünnen Scheiben','Salz'],
    e:'Topf, Sieb, Mixer, kleine Pfanne, Frischhaltefolie, 2 Dosen',
    st:[['Salzwasser aufkochen und die Bohnen kurz hineingeben.',{t:2}],['Abgießen, kalt abschrecken, abtropfen lassen.'],['Die Bohnenkerne aus der Haut drücken. Das dauert, zu zweit geht es schneller.'],['*100 g* Kerne für das Topping beiseitestellen.'],['Zitronen: erst *2 lange Streifen Schale* abschälen, dann *3 EL Saft* pressen.'],['Übrige Kerne mit Avocado, Zitronensaft, *4 EL Öl* und *½ TL Salz* fast glatt pürieren.'],['Püree in eine Dose geben und Folie *direkt auf die Oberfläche* drücken, damit es grün bleibt. Kalt stellen.'],['Topping: *4 EL Öl* erhitzen, Frühlingszwiebeln und Zitronenschale braten.',{t:1}],['Vom Herd nehmen, die 100 g Bohnen und eine Prise Salz unterrühren. Getrennt vom Püree kalt stellen.']]},
-  {id:'v-butter',d:7,s:'Komplett machen und kalt stellen',g:['Kühlschrank'],
-   i:['*250 g* weiche Butter','*3* Knoblauchzehen','*½ TL* Meersalzflocken','Nach Belieben etwas Zitronenschale oder Thymian'],
-   e:'Brett, Messer, Schüssel, Gabel, Frischhaltefolie',
-   st:[['Knoblauch schälen, *sehr fein* hacken und mit einer Prise vom Salz zu Paste zerdrücken.'],['Mit der weichen Butter und dem restlichen Salz glatt verrühren.'],['Abschmecken. Über Nacht wird der Knoblauch kräftiger, also erst mal vorsichtig. Nach Belieben Zitronenschale oder Thymian dazu.'],['In Folie zur Rolle formen oder in ein Schälchen füllen und kalt stellen.']]},
+  {id:'v-kbutter',d:7,s:'Knoblauch im Ofen schmoren, dann mit Butter mischen',g:['Ofen','Kühlschrank'],
+   i:['*250 g* weiche Butter','*1 große* ganze Knoblauchknolle, ungeschält','*1 EL* Olivenöl','*½ TL* Meersalzflocken, plus eine Prise für die Knolle','Nach Belieben etwas Zitronenschale oder Thymian'],
+   e:'Alufolie oder kleine Form mit Deckel, Messer, Schüssel, Gabel, Frischhaltefolie',
+   h:'Die Knolle kommt direkt nach dem Knoblauch-Confit in den Ofen, dann ist er schon warm. Wer es kräftiger mag, nimmt 2 Knollen.',
+   st:[['Ofen auf *180 °C Umluft* stellen.'],['Von der ganzen Knolle oben etwa *1 cm* abschneiden, sodass die Zehen offen liegen. Nicht schälen.'],['Mit der Schnittfläche nach oben auf die Folie setzen, *1 EL Olivenöl* und eine Prise Salz darauf, dicht einpacken.'],['Im Ofen schmoren, bis die Zehen goldbraun und ganz weich sind. Sind sie noch fest, 10 Minuten länger.',{t:40}],['Auspacken und abkühlen lassen, sonst schmilzt die Butter.',{t:20}],['Die weichen Zehen aus der Schale drücken und mit der Gabel zu Paste zerdrücken.'],['Mit der weichen Butter und *½ TL Salzflocken* verrühren. Abschmecken, nach Belieben Zitronenschale oder Thymian dazu.'],['In Folie zur Rolle formen oder in ein Schälchen füllen und kalt stellen.']]},
   {id:'v-morgen',n:'Für morgen bereitlegen',s:'Kleine Dinge, die sonst mittags fehlen',g:[],
    st:[['Eingefrorenes Brot herausnehmen. Team B braucht 2 Scheiben Sauerteigbrot für die Zucchini.'],['Backpapier prüfen, es werden etwa 6 Bögen gebraucht.'],['Platten und Schalen für 9 Gerichte herausstellen, dazu Suppenschalen und Löffel.'],['Prüfen, ob die Form für die Kirschtomaten in den Airfryer passt.'],['Nachsehen, ob für die Suppe *200 g Feta* und *1 Bio-Zitrone* da sind.'],['Buch, iPad und Ladekabel in die Küche legen.'],['Lachs an die kälteste Stelle im Kühlschrank legen, meist ganz unten über dem Gemüsefach. Prüfen, ob er mindestens bis *26.12.* haltbar ist.']]}
  ]},
@@ -542,7 +543,7 @@ render();dockDraw();
 <script>
 /* Beim Öffnen und beim Zurückkehren prüfen, ob es eine neuere Version gibt. Haken und Timer bleiben erhalten. */
 {
-const VERSION='1b43984196';let start=true,busy=false;
+const VERSION='7b9eb96204';let start=true,busy=false;
 const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 if(new URLSearchParams(location.search).has('v'))history.replaceState(null,'',location.pathname+location.hash);
 const y=mem('wk.y');if(y){mem('wk.y',null);requestAnimationFrame(()=>scrollTo(0,+y))}
