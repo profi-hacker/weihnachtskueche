@@ -157,7 +157,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 
 /* Küchenhilfe */
 #ask{position:fixed;z-index:19;right:16px;bottom:16px;background:var(--fir);color:#fff;box-shadow:0 8px 26px #0005;min-height:54px;border-radius:27px}
-#ask[hidden],#chat[hidden]{display:none}
+#ask[hidden],.karte-auf #ask,#chat[hidden]{display:none}
 .hilfe #dock{bottom:82px}.hilfe .list{padding-bottom:200px}.hilfe .party{padding-bottom:88px}
 #chat{position:fixed;z-index:30;right:0;top:0;height:var(--vh,100dvh);width:min(460px,100vw);background:var(--ice);color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:-12px 0 40px #2a0a1060;animation:rein .4s var(--ease)}
 @keyframes rein{from{transform:translateX(60px);opacity:0}}
@@ -176,9 +176,9 @@ ul,ol{list-style:none;margin:0;padding:0}
 #frage small{grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.3}
 
 /* Menükarte */
-.menu{min-height:100vh;min-height:100dvh;padding:clamp(20px,4vh,44px) clamp(76px,7vw,96px);display:grid;align-items:center;position:relative;color:var(--ink)}
+.menu{min-height:100vh;min-height:100dvh;padding:clamp(20px,3.4vh,36px) 76px;display:grid;align-items:center;position:relative;color:var(--ink)}
 .menu>.back{position:absolute;left:18px;top:20px;color:#fff;z-index:5}
-.karte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);width:100%;max-width:1080px;margin:auto;border-radius:6px;box-shadow:0 22px 50px #4a0a14a0;min-height:min(720px,86vh);animation:in .6s var(--spring)}
+.karte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);width:100%;max-width:1280px;margin:auto;border-radius:6px;box-shadow:0 22px 50px #4a0a14a0;min-height:min(960px,90vh);animation:in .6s var(--spring)}
 .deckel{position:relative;overflow:hidden;background:var(--fir);color:#fff;border-radius:6px 0 0 6px;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 22px 40px;box-shadow:inset -14px 0 16px -12px #0007}
 .deckel .garland{height:120px}
 .deckel .cap{font-size:clamp(25px,2.7vw,32px);line-height:1.12;margin-top:auto;padding-top:30px}
@@ -195,6 +195,9 @@ ul,ol{list-style:none;margin:0;padding:0}
 .blatt em{font-style:normal;white-space:nowrap}
 .zweig{width:120px;height:26px;margin:2px auto}
 
+@media(min-width:1200px) and (min-height:880px){.deckel .cap{font-size:38px}.deckel p:last-child{font-size:19px}.mk .ball{width:280px}.mk i{height:230px}.mk h1{font-size:66px}.deckel .garland{height:150px}
+ .blatt{gap:12px;padding-block:26px}.blatt h2{font-size:38px}.blatt small{font-size:18px}.blatt ul{margin-top:13px;gap:17px 28px}.blatt li b{font-size:25px}.blatt li span{font-size:19px}}
+@media(min-width:960px) and (max-height:879px){.menu{padding-block:20px}.blatt{gap:8px;padding-block:20px}.blatt ul{margin-top:10px;gap:11px 24px}}
 @media(min-width:960px) and (max-width:1120px){.track{gap:7px}.moment{flex-basis:78px;padding-inline:2px}.moment .at{font-size:14px}.moment b{font-size:14px}.team{padding-inline:12px}.team li{font-size:15px;gap:7px}.team .cap{font-size:25px}}
 @media(max-width:959px){.moment .at{flex:none}
  .home{grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -411,12 +414,12 @@ const moment=(at,t,i)=>`<div class="moment"><span class="at">${at}</span><b>${t}
 const party=()=>`<div class="view party">${topbar('',`<div><h1>Tabarellis Weihnachtsfeier</h1><p>Samstag, 26. Dezember. Wählt euer Team.</p></div>`)}
 <div class="track">${teamCard('team-a')}${moment('ca. 14:00','Suppe','bowl')}${teamCard('team-b')}${moment('ca. 15:30','Besche&shy;rung','gift')}${teamCard('team-c')}${teamCard('anrichten')}${moment('ca. 18:00','Dinner, danach Dessert','fork')}</div></div>`;
 
-const KARTE=[['Vorspeise','ca. 14:00',[['Zucchini-Erbsen-Suppe','mit Basilikum, Feta und Zitrone']]],
+const KARTE=[['Vorspeise','ca. 14:00',[['Zucchini-Erbsen-Suppe','mit Basilikum, Feta und Zitrone'],['Lachsbrote','']]],
 ['Dinner','ca. 18:00',[['Lachs am Stück','mit Pinienkern-Salsa und Safran'],['Hackbällchen','mit Ricotta und Oregano in Tomatensauce'],['Röstkartoffeln','mit Knoblauch-Confit und Harissa'],['Gefüllte Zucchini','mit Parmesan und Pinienkern-Salsa'],['Geröstete Auberginen','mit Curry-Joghurt und Granatapfel'],['Blumenkohlsalat','mit Granatapfel und Pistazien'],['Heiße Kirschtomaten','auf kaltem Joghurt'],['Avocado-Bohnen-Püree','mit gebratenen Frühlingszwiebeln'],['Schwarz&shy;knoblauch-Butter','mit Sauerteigbrot']]],
 ['Dessert','',[['Schokokuchen','mit Minze und Pistazien'],['Erdbeereis','selbst gemacht']]]];
 const zweig='<svg class="zweig" viewBox="0 0 120 26" aria-hidden="true"><g fill="none" stroke="#2c7a55" stroke-width="3" stroke-linecap="round"><path d="M50 15Q28 20 4 13M41 17l-6-10M41 17l-9 7M29 17l-6-10M29 17l-9 7M17 16l-5-9M17 16l-8 7M70 15q22 5 46-2M79 17l6-10M79 17l9 7M91 17l6-10M91 17l9 7M103 16l5-9M103 16l8 7"/></g><g fill="#a91d2c"><circle cx="55" cy="16" r="5"/><circle cx="65" cy="16" r="5"/><circle cx="60" cy="8" r="5"/></g></svg>';
 const menue=()=>`<div class="view menu"><button class="back" data-go="" aria-label="Zurück">${ico(I.back,26)}</button><div class="karte"><div class="deckel">${garland()}<div class="mk"><i></i><div class="ball"><h1>Menü</h1></div></div><p class="cap">Tabarellis Weihnachtsfeier</p><p>Samstag, 26. Dezember</p></div>
-<div class="blatt">${KARTE.map(([t,z,l],i)=>`${i?zweig:''}<section><h2>${t}</h2>${z?`<small>${z}</small>`:''}<ul class="${l.length>1?'g':''}">${l.map(([n,m])=>`<li><b>${n}</b><span>${m.replace(/\S+-\S+/g,'<em>$&</em>')}</span></li>`).join('')}</ul></section>`).join('')}</div></div></div>`;
+<div class="blatt">${KARTE.map(([t,z,l],i)=>`${i?zweig:''}<section><h2>${t}</h2>${z?`<small>${z}</small>`:''}<ul class="${l.length>1?'g':''}">${l.map(([n,m])=>`<li><b>${n}</b>${m?`<span>${m.replace(/\S+-\S+/g,'<em>$&</em>')}</span>`:''}</li>`).join('')}</ul></section>`).join('')}</div></div></div>`;
 
 function card(c){const d=DISH[c.d]||{},n=c.n||d.n,op=openCards.has(c.id);
  const chk=(k,cls,h)=>`<button class="${cls}" role="checkbox" aria-checked="${on(k)}" data-k="${k}"><span class="box">${tick}</span><span class="t">${h}</span></button>`;
@@ -432,7 +435,7 @@ function work(id){const v=VIEWS[id];return `<div class="view work" style="--c:${
 <div class="foot"><button class="reset" data-reset="${id}">Haken zurücksetzen</button><span id="sync">${sync}</span></div></aside>
 <main class="list">${v.cards.map(card).join('')}<section class="donebox" id="done" hidden><h2>${v.done[0]}</h2><p>${v.done[1]}</p><button class="pill" data-go="${v.back}">Zur Übersicht${ico(I.go,20)}</button></section></main></div>`}
 
-function render(){const v=hashOf();cur=v;document.body.style.background=v==='feier'?'var(--fir)':VIEWS[v]?'var(--ice)':'var(--red)';
+function render(){const v=hashOf();cur=v;document.body.classList.toggle('karte-auf',v==='menue');document.body.style.background=v==='feier'?'var(--fir)':VIEWS[v]?'var(--ice)':'var(--red)';
  app.innerHTML=v==='feier'?party():v==='menue'?menue():VIEWS[v]?work(v):home();refresh();paintTimers();scrollTo(0,0)}
 function paint(k){const b=$(`[data-k="${k}"]`);if(b)b.setAttribute('aria-checked',on(k))}
 function refresh(){const v=VIEWS[cur];if(!v){if(cur==='feier'){const y=scrollY;app.innerHTML=party();$('.view').style.animation='none';scrollTo(0,y)}return}
@@ -488,7 +491,7 @@ So antwortest du:
 - Du kannst in der App nichts abhaken und keine Timer stellen.`;
 const wissen=()=>`ABLAUF
 25.12.: Vorbereitung. 26.12.: ca. 12:30 Team A (Dani und Laura), ca. 14:00 Suppe, ca. 14:30 Team B (Carola und HP), ca. 15:30 Bescherung, ca. 16:45 Team C (Philipp und Simon), ca. 17:40 Anrichten, ca. 18:00 Dinner, danach Dessert.
-Es essen 8 Erwachsene und 1 Kind. Dessert ist Schokokuchen und selbst gemachtes Erdbeereis. Das Eis ist vorbereitet und muss nur noch in den Ninja-Eismaker.
+Es essen 8 Erwachsene und 1 Kind. Zur Suppe gibt es Lachsbrote aus Resten, ohne Rezept. Dessert ist Schokokuchen und selbst gemachtes Erdbeereis. Das Eis ist vorbereitet und muss nur noch in den Ninja-Eismaker.
 
 REZEPTE UND AUFGABEN
 `+Object.values(VIEWS).map(v=>`\n=== ${v.t} (${v.who}${v.at?', Start ca. '+v.at:''}) ===\n`+v.notes.map(n=>n.join(': ')).join('\n')+'\n'+v.cards.map(c=>{const d=DISH[c.d]||{};
@@ -539,7 +542,7 @@ render();dockDraw();
 <script>
 /* Beim Öffnen und beim Zurückkehren prüfen, ob es eine neuere Version gibt. Haken und Timer bleiben erhalten. */
 {
-const VERSION='bff76d2647';let start=true,busy=false;
+const VERSION='07b74ade5f';let start=true,busy=false;
 const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 if(new URLSearchParams(location.search).has('v'))history.replaceState(null,'',location.pathname+location.hash);
 const y=mem('wk.y');if(y){mem('wk.y',null);requestAnimationFrame(()=>scrollTo(0,+y))}
