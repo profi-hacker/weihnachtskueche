@@ -145,6 +145,13 @@ ul,ol{list-style:none;margin:0;padding:0}
 .fl{position:absolute;left:41px;top:44px;width:11px;height:11px;border-radius:50%;background:var(--h);pointer-events:none;z-index:4;animation:fly .9s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 
+/* Zutaten zusammensuchen */
+.holbtn{margin-left:auto;background:#fff;color:var(--fir);flex:none}
+.holen{display:block;columns:2;column-gap:14px;max-width:1100px}.holen .card,.holen .donebox{break-inside:avoid;margin-bottom:14px}
+.zl{padding:16px 18px 8px}.zl header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.zl h3{font-size:23px}.zl .cnt{font-weight:600;font-size:15px;color:var(--mute);white-space:nowrap}
+.zl li{border-bottom:1px solid var(--line)}.zl li:last-child{border:0}.zl .st{align-items:center;padding:8px 0;font-size:17px;line-height:1.3}.zl .st .t{padding:0}.zl small{display:block;color:var(--mute);font-size:14.5px;margin-top:1px}
+.zl [aria-checked=true] .t{text-decoration:line-through}
+
 /* Timer-Leiste */
 #dock{position:fixed;z-index:20;right:16px;bottom:16px;display:grid;gap:8px;width:min(380px,calc(100vw - 32px))}
 .run-t{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--fir2);color:#fff;border-radius:18px;padding:9px 10px 9px 18px;box-shadow:0 8px 26px #0005;animation:in .35s var(--spring)}
@@ -213,6 +220,7 @@ ul,ol{list-style:none;margin:0;padding:0}
  .menu{padding:78px 16px 40px}.karte{grid-template-columns:1fr;max-width:640px}.deckel{border-radius:6px 6px 0 0;box-shadow:none;padding-bottom:28px}.mk i{height:105px}.mk .ball{width:170px}.blatt{border-radius:0 0 6px 6px;padding-block:32px}
 }
 @media(max-width:1000px){.cols{grid-template-columns:1fr;gap:20px}}
+@media(max-width:700px){.holen{columns:1}.party .top{flex-wrap:wrap}.party .top>div{flex:1}.holbtn{margin:0;width:100%;justify-content:center}}
 @media(max-width:560px){.duo{grid-template-columns:1fr;gap:16px}.duo .zweig{display:block}.blatt .g{grid-template-columns:1fr}.head{gap:12px;padding:16px 12px}.head .kugel{--k:42px}.head h3{font-size:20px}.cols{padding:16px}.factor{padding:12px 16px;gap:12px}.factor .cap{font-size:25px}.next,.hint{margin-inline:16px}.list{padding-inline:12px}}
 @media(max-height:560px) and (min-width:600px){.home{grid-template-columns:5fr 7fr;grid-template-rows:none}.hangs{order:0}.garland{height:100px}.ball{width:min(27vw,58vh)}.ball .cap{font-size:7vw}.ball span{font-size:14px}.home .txt{align-self:end;padding-bottom:24px}.home h1{font-size:34px}.home .txt p{margin:8px 0 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -279,6 +287,18 @@ const VIEWS={
    st:[['Ofen auf *180 °C Umluft* stellen.'],['Von der ganzen Knolle oben etwa *1 cm* abschneiden, sodass die Zehen offen liegen. Nicht schälen.'],['Mit der Schnittfläche nach oben auf die Folie setzen, *1 EL* Olivenöl und eine Prise Salz darauf, dicht einpacken.'],['Im Ofen schmoren, bis die Zehen goldbraun und ganz weich sind. Sind sie noch fest, *10 Minuten* länger.',{t:40}],['Auspacken und abkühlen lassen, sonst schmilzt die Butter.',{t:20}],['Die weichen Zehen aus der Schale drücken und mit der Gabel zu Paste zerdrücken.'],['Mit der weichen Butter und *½ TL* Salzflocken verrühren. Abschmecken, nach Belieben Zitronenschale oder Thymian dazu.'],['In Folie zur Rolle formen oder in ein Schälchen füllen und kalt stellen.']]},
   {id:'v-morgen',n:'Für morgen bereitlegen',s:'Kleine Dinge, die sonst mittags fehlen',g:[],
    st:[['Eingefrorenes Brot herausnehmen. Team B braucht *2 Scheiben* Sauerteigbrot für die Zucchini.'],['Backpapier prüfen, es werden etwa *6 Bögen* gebraucht.'],['Platten und Schalen für *9 Gerichte* herausstellen, dazu Suppenschalen und Löffel.'],['Prüfen, ob die Form für die Kirschtomaten in den Airfryer passt.'],['Nachsehen, ob für die Suppe *200 g* Feta und *1* Bio-Zitrone da sind.'],['Buch, iPad und Ladekabel in die Küche legen.'],['Lachs an die kälteste Stelle im Kühlschrank legen, meist ganz unten über dem Gemüsefach. Prüfen, ob er mindestens bis *26.12.* haltbar ist.']]}
+ ]},
+ zutaten:{back:'feier',c:'#12402f',t:'Zutaten',who:'Alles für den 26. Dezember',done:['Alles beisammen','Dann kann es losgehen. Team A startet ca. 12:00.'],
+  notes:[['Im Kühlschrank lassen','Lachs, Joghurt und alles vom Vortag nur abhaken, wenn es da ist. Herausgeholt wird es erst, wenn das Team es braucht.'],['Etwas fehlt?','Unter jeder Zutat steht, wofür sie gebraucht wird.']],
+  cards:[
+  {id:'l-gemuese',l:1,n:'Gemüse und Obst',s:'Zum Zusammensuchen',g:[],st:[['*5 große* Auberginen',{w:'Team A'}],['*1 großer und 1 kleiner* Blumenkohl',{w:'Team A'}],['*4 große* Zucchini',{w:'Team B'}],['*2 kg* mehligkochende Kartoffeln',{w:'Team B und C'}],['*700 g* Kirschtomaten',{w:'Team B 200 g, Team C 500 g'}],['*8 Stangen* Staudensellerie',{w:'Lachs'}],['*4 kleine* Zwiebeln',{w:'Auberginen 2, Blumenkohl 2'}],['*6* Knoblauchzehen',{w:'Zucchini 1, Kirschtomaten 5'}],['*2* Granatäpfel',{w:'Blumenkohl und Auberginen, zusammen 180 g Kerne'}],['*4 bis 5* Orangen',{w:'Drink, davon 1 unbehandelt'}],['*5* Bio-Zitronen',{w:'Zucchini 2, Suppe, Lachs und Kirschtomaten je 1. Der Saft der Suppen-Zitrone reicht für Blumenkohl und Drink.'}],['*2* Bio-Limetten',{w:'Auberginen'}]]},
+  {id:'l-kraeuter',l:1,n:'Frische Kräuter',s:'Zum Zusammensuchen',g:[],st:[['*80 g* Petersilie',{w:'Blumenkohl 40 g, Lachs 40 g'}],['*15 g* Minze',{w:'Blumenkohl'}],['*15 g* Estragon',{w:'Blumenkohl'}],['*1 großer Bund* Oregano',{w:'Zucchini 10 g, Kirschtomaten 8 Stängel, etwas für die Hackbällchen'}],['*5 Zweige* Thymian',{w:'Kirschtomaten'}],['*2 Zweige* Rosmarin',{w:'Drink'}]]},
+  {id:'l-frisch',l:1,n:'Kühlschrank',s:'Zum Zusammensuchen',g:[],st:[['*1 kg* Lachs am Stück',{w:'Team C'}],['*800 g* fester griechischer Joghurt',{w:'Auberginen 300 g, Kirschtomaten 500 g'}],['*200 g* Feta',{w:'Suppe'}],['*80 g* Parmesan',{w:'Zucchini'}],['*2 große* Eier',{w:'Zucchini'}],['Sachen für die Lachsbrote',{w:'Vorspeise'}]]},
+  {id:'l-vortag',l:1,n:'Fertig vom Vortag',s:'Zum Zusammensuchen',g:[],st:[['Zucchini-Erbsen-Suppe'],['Hackbällchen in Sauce'],['Avocado-Bohnen-Püree'],['Topping fürs Püree',{w:'Frühlingszwiebeln und Bohnen'}],['Knoblauch-Confit mit Kräutern',{w:'Kartoffeln'}],['Schmalz vom Confit',{w:'Kartoffeln'}],['Knoblauchbutter'],['Schokokuchen'],['Erdbeereis',{w:'Dessert, für den Ninja-Eismaker'}]]},
+  {id:'l-vorrat',l:1,n:'Vorrat',s:'Zum Zusammensuchen',g:[],st:[['*450 ml* Olivenöl',{w:'alle Teams'}],['*150 ml* Erdnussöl',{w:'Auberginen'}],['*200 g* Rosinen',{w:'Lachs'}],['*80 g* Kapern',{w:'Lachs, dazu 4 EL Lake aus dem Glas'}],['*80 g* große grüne Oliven, entsteint',{w:'Lachs'}],['*40 g* feiner Hartweizengrieß',{w:'Kartoffeln'}],['*2 EL* Rosen-Harissa',{w:'Kartoffeln'}],['*150 g* Zucker',{w:'Drink, dazu 1 TL für die Kirschtomaten'}]]},
+  {id:'l-nuesse',l:1,n:'Nüsse und Kerne',s:'Zum Zusammensuchen',g:[],st:[['*130 g* Pinienkerne',{w:'Zucchini 70 g, Lachs 60 g'}],['*60 g* Pistazienkerne',{w:'Blumenkohl'}],['*45 g* gehobelte Mandeln',{w:'Auberginen'}]]},
+  {id:'l-gewuerze',l:1,n:'Gewürze',s:'Zum Zusammensuchen',g:[],st:[['Salz, Meersalzflocken, schwarzer Pfeffer',{w:'alle Teams'}],['*3 TL* Currypulver, mittelscharf',{w:'Auberginen'}],['*½ TL* Kurkuma',{w:'Auberginen'}],['*1¾ TL* Kreuzkümmelsamen',{w:'Auberginen, Kirschtomaten'}],['*1½ TL* gemahlener Kreuzkümmel',{w:'Blumenkohl'}],['*¾ TL* Koriandersamen',{w:'Auberginen'}],['*2 TL* Kümmelsamen',{w:'Kartoffeln'}],['*½ TL* Safranfäden',{w:'Lachs'}],['*1½ TL* Isot Biber',{w:'Kirschtomaten, oder ¾ TL Chiliflocken'}]]},
+  {id:'l-rest',l:1,n:'Brot, Getränke, Haushalt',s:'Zum Zusammensuchen',g:[],st:[['Sauerteigbrot',{w:'2 Scheiben für die Zucchini, der Rest zur Butter'}],['Sekt und alkoholfreier Sekt',{w:'Drink, gleich kalt stellen'}],['Mineralwasser',{w:'Drink für das Kind'}],['*6 Bögen* Backpapier',{w:'für die Bleche'}],['Frischhaltefolie',{w:'zum Abdecken'}]]}
  ]},
  'team-a':{back:'feier',c:'#a91d2c',t:'Team A',who:'Dani und Laura',at:'12:00',done:['Team A ist fertig','Suppe genießen. Danach übernimmt Team B die Küche, ca. 14:30.'],
   notes:[['Zu zweit aufteilen','Eine Person macht die Auberginen und den Joghurt. Die andere macht den Blumenkohl, die Kräuter, die Granatäpfel und den Drink.'],['Ofen','Zuerst die Auberginen auf zwei Blechen bei 220 °C, direkt danach der Blumenkohl bei 200 °C.'],['Übergabe','Auberginen und Blumenkohl werden erst kurz vor dem Dinner angerichtet.']],
@@ -369,7 +389,7 @@ const md=s=>esc(s).replace(/\*(.+?)\*/g,'<b>$1</b>');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const tick='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.8 5L19 7"/></svg>';
 const ico=(d,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const I={back:'<path d="M15 5l-7 7 7 7"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',book:'<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',
+const I={korb:'<path d="M3 10h18l-2 10H5zM8 10l4-7 4 7M9.500 14v3M14.500 14v3"/>',back:'<path d="M15 5l-7 7 7 7"/>',go:'<path d="M5 12h14M13 6l6 6-6 6"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',book:'<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>',
  Herd:'<path d="M4 10h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 12h4M8 6V3M13 6V3"/>',Ofen:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18M7 5.5h.01M11 5.5h.01M7 12h10v5H7z"/>',Airfryer:'<path d="M6 3h12l1 18H5zM8 12h8v5H8zM10 7h4"/>','Kühlschrank':'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 9h12M9 5v1.5M9 12v3"/>',
  bowl:'<path d="M3 11h18a9 9 0 0 1-18 0zM9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>',gift:'<path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9C9 9 7 7.500 7 6s2-2.500 3.500-1S12 9 12 9s0-2.500 1.500-4S17 4.500 17 6s-2 3-5 3"/>',fork:'<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4"/>'};
 const kugel=(n,ok)=>`<span class="kugel ${ok?'ok':''}">${n||'+'}${tick}</span>`;
@@ -419,7 +439,7 @@ function nowTeam(){const d=new Date();if(d.getMonth()!==11||d.getDate()!==26)ret
 function teamCard(id){const v=VIEWS[id],all=v.cards.every(cdone);return `<button class="team" style="--c:${v.c};--f:${v.f||'#fff'};" data-go="${id}">${nowTeam()===id?'<span class="now">Jetzt dran</span>':''}<span class="at">ca. ${v.at}</span><span class="cap">${v.t}</span><b>${id==='anrichten'?'Alle, die Zeit haben':v.who}</b>
 <ul>${v.cards.filter(c=>c.d&&c.id!=='c-hack'&&c.id!=='z-kuchen').map(c=>`<li>${kugel(c.d,cdone(c))}${short[c.d]}</li>`).join('')}</ul><span class="go">${all?'Fertig':'Los geht’s'}${ico(I.go)}</span></button>`}
 const moment=(at,t,i)=>`<div class="moment"><span class="at">${at}</span><b>${t}</b>${ico(I[i],38)}</div>`;
-const party=()=>`<div class="view party">${topbar('',`<div><h1>Tabarellis Weihnachtsfeier</h1><p>Samstag, 26. Dezember. Wählt euer Team.</p></div>`)}
+const party=()=>`<div class="view party">${topbar('',`<div><h1>Tabarellis Weihnachtsfeier</h1><p>Samstag, 26. Dezember. Wählt euer Team.</p></div><button class="pill holbtn" data-go="zutaten">${ico(I.korb)}Zutaten holen</button>`)}
 <div class="track">${teamCard('team-a')}${moment('ca. 14:00','Suppe','bowl')}${teamCard('team-b')}${moment('ca. 15:30','Besche&shy;rung','gift')}${teamCard('team-c')}${teamCard('anrichten')}${moment('ca. 18:00','Dinner, danach Dessert','fork')}</div></div>`;
 
 const KARTE=[['Vorspeise','ca. 14:00',[['Zucchini-Erbsen-Suppe','mit Basilikum, Feta und Zitrone'],['Lachsbrote','']]],
@@ -440,16 +460,17 @@ ${c.d?`<div class="factor"><span class="cap">${d.f}</span><p>${d.b}${d.p?` Rezep
 <div><h4>Schritt für Schritt</h4><ol class="steps">${c.st.map(([t,o={}],i)=>{const k=c.id+'.s'+i;return `<li>${chk(k,'st',(o.at?`<span class="at">ca. ${o.at}</span> `:'')+md(t))}${o.adj?`<p class="adj"><b>Anders als im Buch.</b> ${esc(o.adj)}</p>`:''}${o.t?`<button class="pill tm" data-t="${k}" data-min="${o.t}">${ico(I.clock,20)}<span>${o.t} Min. starten</span></button>`:''}</li>`}).join('')}</ol></div></div>
 ${c.h?`<p class="hint">${esc(c.h)}</p>`:''}<button class="pill next" data-next="${c.id}">Zuklappen und weiter${ico(I.go,20)}</button></div></div></article>`}
 
+const liste=c=>`<article class="card zl" id="${c.id}"><header>${`<h3>${c.n}</h3><span class="cnt"></span>`}</header><ul>${c.st.map(([t,o={}],i)=>{const k=c.id+'.s'+i;return `<li><button class="st" role="checkbox" aria-checked="${on(k)}" data-k="${k}"><span class="box">${tick}</span><span class="t">${md(t)}${o.w?`<small>${esc(o.w)}</small>`:''}</span></button></li>`}).join('')}</ul></article>`;
 function work(id){const v=VIEWS[id];return `<div class="view work" style="--c:${v.c};--f:${v.f||'#fff'};--bf:${v.f||'#fff'}"><aside class="rail">${topbar(v.back,`<span class="start">${v.at?'Start ca. '+v.at:''}</span>`)}<div><h1>${v.t}</h1><p class="who">${v.who}</p></div>
 <div><p id="cnt" style="font-weight:600;margin-bottom:8px"></p><div class="bar"><i id="bar"></i></div></div><details class="tips" ${innerWidth>959?'open':''}><summary>Gut zu wissen</summary>${v.notes.map(([h,t])=>`<div class="note"><h2>${h}</h2><p>${t}</p></div>`).join('')}</details>
 <div class="foot"><button class="reset" data-reset="${id}">Haken zurücksetzen</button><span id="sync">${sync}</span></div></aside>
-<main class="list">${v.cards.map(card).join('')}<section class="donebox" id="done" hidden><h2>${v.done[0]}</h2><p>${v.done[1]}</p><button class="pill" data-go="${v.back}">Zur Übersicht${ico(I.go,20)}</button></section></main></div>`}
+<main class="list ${id==='zutaten'?'holen':''}">${v.cards.map(c=>c.l?liste(c):card(c)).join('')}<section class="donebox" id="done" hidden><h2>${v.done[0]}</h2><p>${v.done[1]}</p><button class="pill" data-go="${v.back}">Zur Übersicht${ico(I.go,20)}</button></section></main></div>`}
 
 function render(){const v=hashOf();cur=v;document.body.classList.toggle('karte-auf',v==='menue');document.body.style.background=v==='feier'?'var(--fir)':VIEWS[v]?'var(--ice)':'var(--red)';
  app.innerHTML=v==='feier'?party():v==='menue'?menue():VIEWS[v]?work(v):home();refresh();paintTimers();scrollTo(0,0)}
 function paint(k){const b=$(`[data-k="${k}"]`);if(b)b.setAttribute('aria-checked',on(k))}
 function refresh(){const v=VIEWS[cur];if(!v){if(cur==='feier'){const y=scrollY;app.innerHTML=party();$('.view').style.animation='none';scrollTo(0,y)}return}
- let n=0;for(const c of v.cards){const e=document.getElementById(c.id),ks=keys(c),z=ks.filter(on).length,ok=z===ks.length;n+=ok;$('.cnt',e).textContent=ok?'Fertig':z?`${z} von ${ks.length} Schritten`:`${ks.length} Schritte`;$('.kugel',e).classList.toggle('ok',ok)}
+ let n=0;for(const c of v.cards){const e=document.getElementById(c.id),ks=keys(c),z=ks.filter(on).length,ok=z===ks.length;n+=ok;$('.cnt',e).textContent=c.l?(ok?'Alles da':`${z} von ${ks.length}`):ok?'Fertig':z?`${z} von ${ks.length} Schritten`:`${ks.length} Schritte`;$('.kugel',e)?.classList.toggle('ok',ok)}
  $('#cnt').textContent=`${n} von ${v.cards.length} fertig`;$('#bar').style.width=n/v.cards.length*100+'%';$('#done').hidden=n<v.cards.length}
 function setOpen(id,o){o?openCards.add(id):openCards.delete(id);save('wk.auf',[...openCards]);const e=document.getElementById(id);if(!e)return;e.classList.toggle('open',o);$('.head',e).setAttribute('aria-expanded',o)}
 function snow(e){for(let i=0;i<16;i++){const s=document.createElement('i'),a=i/16*6.283,r=60+i%4*22;s.className='fl';s.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--h:${['#a91d2c','#2c7a55','#e9bd7c','#f5c9c3'][i%4]}`;e.append(s);setTimeout(()=>s.remove(),950)}}
@@ -504,7 +525,7 @@ const wissen=()=>`ABLAUF
 Es essen 8 Erwachsene und 1 Kind. Zur Suppe gibt es Lachsbrote aus Resten, ohne Rezept. Dessert ist Schokokuchen und selbst gemachtes Erdbeereis. Das Eis ist vorbereitet und muss nur noch in den Ninja-Eismaker. Zu trinken gibt es den Orangen-Rosmarin-Drink mit Sekt oder alkoholfreiem Sekt.
 
 REZEPTE UND AUFGABEN
-`+Object.values(VIEWS).map(v=>`\n=== ${v.t} (${v.who}${v.at?', Start ca. '+v.at:''}) ===\n`+v.notes.map(n=>n.join(': ')).join('\n')+'\n'+v.cards.map(c=>{const d=DISH[c.d]||{};
+`+Object.values(VIEWS).filter(v=>v.t!=='Zutaten').map(v=>`\n=== ${v.t} (${v.who}${v.at?', Start ca. '+v.at:''}) ===\n`+v.notes.map(n=>n.join(': ')).join('\n')+'\n'+v.cards.map(c=>{const d=DISH[c.d]||{};
  return `\n# ${rein(c.n||d.n)}: ${c.s}\n`+(c.d?`Menge: ${d.f}. ${d.b}${d.p?' Buchseite '+d.p+'.':''}\n`:'')+(c.i?`Zutaten: ${c.i.map(rein).join('; ')}\n`:'')+(c.e?`Geräte: ${c.e}\n`:'')+c.st.map(([t,o={}],i)=>`${i+1}. ${o.at?'(ca. '+o.at+') ':''}${rein(t)}${o.t?` [Timer ${o.t} Min.]`:''}${o.adj?' [Anders als im Buch: '+o.adj+']':''}`).join('\n')+(c.h?`\nHinweis: ${c.h}`:'')}).join('\n')).join('\n');
 function lage(){const v=VIEWS[cur],z=[];
  for(const w of Object.values(VIEWS))for(const c of w.cards){const ks=keys(c),n=ks.filter(on).length;if(n)z.push(`${w.t}, ${rein(c.n||DISH[c.d].n)}: ${n===ks.length?'fertig':'abgehakt sind Schritt '+ks.map((k,i)=>on(k)?i+1:0).filter(Boolean).join(', ')}`)}
@@ -552,7 +573,7 @@ render();dockDraw();
 <script>
 /* Beim Öffnen und beim Zurückkehren prüfen, ob es eine neuere Version gibt. Haken und Timer bleiben erhalten. */
 {
-const VERSION='e107124014';let start=true,busy=false;
+const VERSION='180c70b736';let start=true,busy=false;
 const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 if(new URLSearchParams(location.search).has('v'))history.replaceState(null,'',location.pathname+location.hash);
 const y=mem('wk.y');if(y){mem('wk.y',null);requestAnimationFrame(()=>scrollTo(0,+y))}
