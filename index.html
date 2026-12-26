@@ -193,11 +193,12 @@ ul,ol{list-style:none;margin:0;padding:0}
 .blatt li b{display:block;font:400 20px/1.15 Caprasimo,Georgia,serif;color:var(--fir)}
 .blatt li span{display:block;font-size:16px;line-height:1.3;margin-top:3px;text-wrap:balance}
 .blatt em{font-style:normal;white-space:nowrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.duo .zweig{display:none}
 .zweig{width:120px;height:26px;margin:2px auto}
 
 @media(min-width:1200px) and (min-height:880px){.deckel .cap{font-size:38px}.deckel p:last-child{font-size:19px}.mk .ball{width:280px}.mk i{height:230px}.mk h1{font-size:66px}.deckel .garland{height:150px}
- .blatt{gap:12px;padding-block:26px}.blatt h2{font-size:38px}.blatt small{font-size:18px}.blatt ul{margin-top:13px;gap:17px 28px}.blatt li b{font-size:25px}.blatt li span{font-size:19px}}
-@media(min-width:960px) and (max-height:879px){.menu{padding-block:20px}.blatt{gap:8px;padding-block:20px}.blatt ul{margin-top:10px;gap:11px 24px}}
+ .blatt{gap:10px;padding-block:20px}.blatt h2{font-size:38px}.blatt small{font-size:18px}.blatt ul{margin-top:9px;gap:13px 28px}.blatt li b{font-size:25px}.blatt .duo li b{font-size:23px;margin-inline:-14px}.blatt li span{font-size:19px}}
+@media(min-width:960px) and (max-height:879px){.menu{padding-block:20px}.blatt{gap:8px;padding-block:20px}.blatt ul{margin-top:8px;gap:9px 24px}}
 @media(min-width:960px) and (max-width:1120px){.track{gap:7px}.moment{flex-basis:78px;padding-inline:2px}.moment .at{font-size:14px}.moment b{font-size:14px}.team{padding-inline:12px}.team li{font-size:15px;gap:7px}.team .cap{font-size:25px}}
 @media(max-width:959px){.moment .at{flex:none}
  .home{grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -212,7 +213,7 @@ ul,ol{list-style:none;margin:0;padding:0}
  .menu{padding:78px 16px 40px}.karte{grid-template-columns:1fr;max-width:640px}.deckel{border-radius:6px 6px 0 0;box-shadow:none;padding-bottom:28px}.mk i{height:105px}.mk .ball{width:170px}.blatt{border-radius:0 0 6px 6px;padding-block:32px}
 }
 @media(max-width:1000px){.cols{grid-template-columns:1fr;gap:20px}}
-@media(max-width:560px){.blatt .g{grid-template-columns:1fr}.head{gap:12px;padding:16px 12px}.head .kugel{--k:42px}.head h3{font-size:20px}.cols{padding:16px}.factor{padding:12px 16px;gap:12px}.factor .cap{font-size:25px}.next,.hint{margin-inline:16px}.list{padding-inline:12px}}
+@media(max-width:560px){.duo{grid-template-columns:1fr;gap:16px}.duo .zweig{display:block}.blatt .g{grid-template-columns:1fr}.head{gap:12px;padding:16px 12px}.head .kugel{--k:42px}.head h3{font-size:20px}.cols{padding:16px}.factor{padding:12px 16px;gap:12px}.factor .cap{font-size:25px}.next,.hint{margin-inline:16px}.list{padding-inline:12px}}
 @media(max-height:560px) and (min-width:600px){.home{grid-template-columns:5fr 7fr;grid-template-rows:none}.hangs{order:0}.garland{height:100px}.ball{width:min(27vw,58vh)}.ball .cap{font-size:7vw}.ball span{font-size:14px}.home .txt{align-self:end;padding-bottom:24px}.home h1{font-size:34px}.home .txt p{margin:8px 0 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -241,7 +242,8 @@ const DISH={
  8:{n:'Röstkartoffeln mit Knoblauch-Confit',p:154,f:'1-fach',b:'Buch: für 6 bis 8 Personen. Menge wie im Buch.'},
  9:{n:'Hackbällchen mit Ricotta und Oregano',p:233,f:'2-fach',b:'Buch: 12 bis 14 Stück. Wir machen 24 bis 28.'},
  10:{n:'Lachs am Stück mit Pinienkern-Salsa',p:258,f:'2-fach',b:'Buch: 4 Filets, 500 g. Wir machen ein Stück mit 1 kg.'},
- 11:{n:'Schokokuchen mit Minze und Pistazien',p:300,f:'1-fach',b:'Buch: 24 Stücke. Menge wie im Buch.'}
+ 11:{n:'Schokokuchen mit Minze und Pistazien',p:300,f:'1-fach',b:'Buch: 24 Stücke. Menge wie im Buch.'},
+ 12:{n:'Orangen-Rosmarin-Drink',f:'1-fach',b:'Eigenes Rezept, steht nicht im Buch. Ergibt 400 bis 500 ml Konzentrat, das reicht für etwa 10 bis 15 Gläser.'}
 };
 const VIEWS={
  vorbereitung:{back:'',c:'#12402f',t:'Vorbereitung',who:'25. Dezember',done:['Alles vorbereitet','Morgen geht es ca. 12:00 mit Team A los.'],
@@ -279,7 +281,7 @@ const VIEWS={
    st:[['Eingefrorenes Brot herausnehmen. Team B braucht *2 Scheiben* Sauerteigbrot für die Zucchini.'],['Backpapier prüfen, es werden etwa *6 Bögen* gebraucht.'],['Platten und Schalen für *9 Gerichte* herausstellen, dazu Suppenschalen und Löffel.'],['Prüfen, ob die Form für die Kirschtomaten in den Airfryer passt.'],['Nachsehen, ob für die Suppe *200 g* Feta und *1* Bio-Zitrone da sind.'],['Buch, iPad und Ladekabel in die Küche legen.'],['Lachs an die kälteste Stelle im Kühlschrank legen, meist ganz unten über dem Gemüsefach. Prüfen, ob er mindestens bis *26.12.* haltbar ist.']]}
  ]},
  'team-a':{back:'feier',c:'#a91d2c',t:'Team A',who:'Dani und Laura',at:'12:00',done:['Team A ist fertig','Suppe genießen. Danach übernimmt Team B die Küche, ca. 14:30.'],
-  notes:[['Zu zweit aufteilen','Eine Person macht die Auberginen und den Joghurt. Die andere macht den Blumenkohl, die Kräuter und die Granatäpfel.'],['Ofen','Zuerst die Auberginen auf zwei Blechen bei 220 °C, direkt danach der Blumenkohl bei 200 °C.'],['Übergabe','Auberginen und Blumenkohl werden erst kurz vor dem Dinner angerichtet.']],
+  notes:[['Zu zweit aufteilen','Eine Person macht die Auberginen und den Joghurt. Die andere macht den Blumenkohl, die Kräuter, die Granatäpfel und den Drink.'],['Ofen','Zuerst die Auberginen auf zwei Blechen bei 220 °C, direkt danach der Blumenkohl bei 200 °C.'],['Übergabe','Auberginen und Blumenkohl werden erst kurz vor dem Dinner angerichtet.']],
   cards:[
   {id:'a-aub',d:3,s:'Rösten, Joghurt und Topping machen',g:['Ofen','Herd'],
    i:['*5 große* Auberginen (ca. 1,6 kg)','*10 EL* Erdnussöl','*300 g* griechischer Joghurt','*3 TL* mittelscharfes Currypulver','*knapp ½ TL* Kurkuma','*2* Bio-Limetten (1½ TL Schale, 3 TL Saft)','*2 kleine* Zwiebeln, in dünnen Ringen (ca. 220 g)','*45 g* gehobelte Mandeln','*¾ TL* Kreuzkümmelsamen','*¾ TL* Koriandersamen','*60 g* Granatapfelkerne','Salz, schwarzer Pfeffer'],
@@ -289,6 +291,11 @@ const VIEWS={
    i:['*1 großer und 1 kleiner* Blumenkohl (ca. 1,2 kg)','*2 kleine* Zwiebeln, in groben Ringen (ca. 200 g)','*8 EL* Olivenöl','*40 g* Petersilie','*15 g* Minze','*15 g* Estragon','*120 g* Granatapfelkerne','*60 g* Pistazienkerne','*1½ TL* gemahlener Kreuzkümmel','*gut 2 EL* Zitronensaft','Salz'],
    e:'Grobe Reibe, 1 Blech, Backpapier, 2 Schüsseln, kleine Pfanne',
    st:[['Ein Drittel vom Blumenkohl (*ca. 400 g*) roh in eine Schüssel raspeln. Abgedeckt kalt stellen.'],['Den Rest in *3 cm* große Röschen teilen. Zarte Blätter mitverwenden.'],['Röschen, Blätter und Zwiebelringe mit *3 EL* Öl und *knapp ½ TL* Salz mischen und auf ein Blech mit Backpapier geben.'],['Granatäpfel entkernen: *120 g* für den Salat, *60 g* für die Auberginen.'],['Pistazien ohne Fett kurz rösten und grob hacken.'],['Sobald die Auberginen draußen sind: Blumenkohl bei *200 °C Umluft* rösten, bis er gar und goldbraun ist.',{at:'13:05',t:20}],['Petersilie, Minze und Estragon grob hacken und abgedeckt kalt stellen.'],['Zitronensaft pressen und mit *5 EL* Öl, Kreuzkümmel und *knapp ½ TL* Salz verrühren.'],['Blumenkohl aus dem Ofen nehmen und bei Zimmertemperatur abkühlen lassen. Gemischt wird erst kurz vor dem Dinner.',{adj:'So empfiehlt es auch das Buch: geröstet hält er 4 bis 6 Stunden, gemischt wird direkt vor dem Servieren.'}]]},
+  {id:'a-drink',d:12,s:'Konzentrat kochen und kalt stellen, gemischt wird im Glas',g:['Herd','Kühlschrank'],
+   i:['*4 bis 5* Orangen (ca. 350 ml Saft), davon 1 unbehandelt','*150 g* Zucker','*100 ml* Wasser','*2 Zweige* frischer Rosmarin','*1 TL* Zitronensaft, nach Belieben für mehr Frische','Sekt und alkoholfreier Sekt'],
+   e:'Sparschäler, Saftpresse, kleiner Topf, feines Sieb, saubere Flasche',
+   h:'Für das Kind das Konzentrat mit Mineralwasser mischen. Reste halten sich gekühlt ca. 2 Wochen.',
+   st:[['Sekt und alkoholfreien Sekt in den Kühlschrank stellen.',{at:'12:00'}],['Von der unbehandelten Orange die Schale in Streifen abschälen, ohne die weiße Haut. Dann alle Orangen auspressen.'],['*100 ml* Wasser und *150 g* Zucker im Topf erhitzen, bis sich der Zucker ganz aufgelöst hat.',{at:'12:30'}],['Orangenschale und Rosmarin dazugeben und *8 bis 10 Minuten* sanft köcheln lassen.',{t:8}],['Vom Herd nehmen, Orangensaft und nach Belieben *1 TL* Zitronensaft einrühren. Nicht mehr kochen, nur *2 bis 3 Minuten* ziehen lassen.',{t:3}],['Rosmarin herausnehmen und alles durch das Sieb gießen.'],['Abkühlen lassen, in die Flasche füllen und kalt stellen.'],['Zum Selbermischen hinstellen: pro Glas *2 bis 3 EL* Konzentrat, dann mit kaltem Sekt oder alkoholfreiem Sekt auffüllen.',{at:'14:00'}]]},
   {id:'a-suppe',d:1,s:'Vom Vortag nehmen, erwärmen, abschmecken und servieren',g:['Herd'],
    i:['Fertige Suppe vom Vortag (Kühlschrank)','*200 g* Feta','*1* Bio-Zitrone (1 TL Schale)','Etwas Olivenöl','Schwarzer Pfeffer'],
    e:'Großer Topf, Suppenschalen und Löffel für 9',
@@ -407,7 +414,7 @@ function garland(){
 const home=()=>`<div class="view home">${garland()}<div class="txt"><h1>Tabarellis Weihnachts&shy;küche</h1><p>Welcher Tag ist dran?</p><button class="pill" data-go="menue">${ico(I.book)}Menükarte</button></div>
 <div class="hangs"><button class="hang" style="--s:clamp(96px,17vh,150px)" data-go="vorbereitung"><i></i><div class="ball b25"><div class="cap">25.</div><span>Vorbereitung</span></div></button><button class="hang" style="--s:clamp(130px,31vh,280px)" data-go="feier"><i></i><div class="ball b26"><div class="cap">26.</div><span>Tabarellis Weihnachtsfeier</span></div></button></div></div>`;
 
-const short={1:'Suppe',2:'Zucchini',3:'Auberginen',4:'Kirschtomaten',5:'Püree',6:'Blumenkohl',7:'Butter und Brot',8:'Kartoffeln',9:'Hackbällchen',10:'Lachs',11:'Schokokuchen'};
+const short={1:'Suppe',2:'Zucchini',3:'Auberginen',4:'Kirschtomaten',5:'Püree',6:'Blumenkohl',7:'Butter und Brot',8:'Kartoffeln',9:'Hackbällchen',10:'Lachs',11:'Schokokuchen',12:'Drink'};
 function nowTeam(){const d=new Date();if(d.getMonth()!==11||d.getDate()!==26)return'';const m=d.getHours()*60+d.getMinutes();return m<675?'':m<860?'team-a':m<935?'team-b':m<990?'':m<1060?'team-c':m<1140?'anrichten':''}
 function teamCard(id){const v=VIEWS[id],all=v.cards.every(cdone);return `<button class="team" style="--c:${v.c};--f:${v.f||'#fff'};" data-go="${id}">${nowTeam()===id?'<span class="now">Jetzt dran</span>':''}<span class="at">ca. ${v.at}</span><span class="cap">${v.t}</span><b>${id==='anrichten'?'Alle, die Zeit haben':v.who}</b>
 <ul>${v.cards.filter(c=>c.d&&c.id!=='c-hack'&&c.id!=='z-kuchen').map(c=>`<li>${kugel(c.d,cdone(c))}${short[c.d]}</li>`).join('')}</ul><span class="go">${all?'Fertig':'Los geht’s'}${ico(I.go)}</span></button>`}
@@ -417,10 +424,12 @@ const party=()=>`<div class="view party">${topbar('',`<div><h1>Tabarellis Weihna
 
 const KARTE=[['Vorspeise','ca. 14:00',[['Zucchini-Erbsen-Suppe','mit Basilikum, Feta und Zitrone'],['Lachsbrote','']]],
 ['Dinner','ca. 18:00',[['Lachs am Stück','mit Pinienkern-Salsa und Safran'],['Hackbällchen','mit Ricotta und Oregano in Tomatensauce'],['Röstkartoffeln','mit Knoblauch-Confit und Harissa'],['Gefüllte Zucchini','mit Parmesan und Pinienkern-Salsa'],['Geröstete Auberginen','mit Curry-Joghurt und Granatapfel'],['Blumenkohlsalat','mit Granatapfel und Pistazien'],['Heiße Kirschtomaten','auf kaltem Joghurt'],['Avocado-Bohnen-Püree','mit gebratenen Frühlingszwiebeln'],['Knoblauchbutter','mit Sauerteigbrot']]],
-['Dessert','',[['Schokokuchen','mit Minze und Pistazien'],['Erdbeereis','selbst gemacht']]]];
+['Dessert','',[['Schokokuchen','mit Minze und Pistazien'],['Erdbeereis','selbst gemacht']]],
+['Drink','',[['Orangen-Rosmarin-Drink','mit Sekt oder alkoholfreiem Sekt zum Selbermischen']]]];
 const zweig='<svg class="zweig" viewBox="0 0 120 26" aria-hidden="true"><g fill="none" stroke="#2c7a55" stroke-width="3" stroke-linecap="round"><path d="M50 15Q28 20 4 13M41 17l-6-10M41 17l-9 7M29 17l-6-10M29 17l-9 7M17 16l-5-9M17 16l-8 7M70 15q22 5 46-2M79 17l6-10M79 17l9 7M91 17l6-10M91 17l9 7M103 16l5-9M103 16l8 7"/></g><g fill="#a91d2c"><circle cx="55" cy="16" r="5"/><circle cx="65" cy="16" r="5"/><circle cx="60" cy="8" r="5"/></g></svg>';
+const gang=([t,z,l])=>`<section><h2>${t}</h2>${z?`<small>${z}</small>`:''}<ul class="${l.length>2||z?'g':''}">${l.map(([n,m])=>`<li><b>${n}</b>${m?`<span>${m.replace(/\S+-\S+/g,'<em>$&</em>')}</span>`:''}</li>`).join('')}</ul></section>`;
 const menue=()=>`<div class="view menu"><button class="back" data-go="" aria-label="Zurück">${ico(I.back,26)}</button><div class="karte"><div class="deckel">${garland()}<div class="mk"><i></i><div class="ball"><h1>Menü</h1></div></div><p class="cap">Tabarellis Weihnachtsfeier</p><p>Samstag, 26. Dezember</p></div>
-<div class="blatt">${KARTE.map(([t,z,l],i)=>`${i?zweig:''}<section><h2>${t}</h2>${z?`<small>${z}</small>`:''}<ul class="${l.length>1?'g':''}">${l.map(([n,m])=>`<li><b>${n}</b>${m?`<span>${m.replace(/\S+-\S+/g,'<em>$&</em>')}</span>`:''}</li>`).join('')}</ul></section>`).join('')}</div></div></div>`;
+<div class="blatt">${KARTE.slice(0,2).map(gang).join(zweig)}${zweig}<div class="duo">${KARTE.slice(2).map(gang).join(zweig)}</div></div></div></div>`;
 
 function card(c){const d=DISH[c.d]||{},n=c.n||d.n,op=openCards.has(c.id);
  const chk=(k,cls,h)=>`<button class="${cls}" role="checkbox" aria-checked="${on(k)}" data-k="${k}"><span class="box">${tick}</span><span class="t">${h}</span></button>`;
@@ -492,7 +501,7 @@ So antwortest du:
 - Du kannst in der App nichts abhaken und keine Timer stellen.`;
 const wissen=()=>`ABLAUF
 25.12.: Vorbereitung. 26.12.: ca. 12:00 Team A (Dani und Laura), ca. 14:00 Suppe, ca. 14:30 Team B (Carola und HP), ca. 15:30 Bescherung, ca. 16:45 Team C (Philipp und Simon), ca. 17:40 Anrichten, ca. 18:00 Dinner, danach Dessert.
-Es essen 8 Erwachsene und 1 Kind. Zur Suppe gibt es Lachsbrote aus Resten, ohne Rezept. Dessert ist Schokokuchen und selbst gemachtes Erdbeereis. Das Eis ist vorbereitet und muss nur noch in den Ninja-Eismaker.
+Es essen 8 Erwachsene und 1 Kind. Zur Suppe gibt es Lachsbrote aus Resten, ohne Rezept. Dessert ist Schokokuchen und selbst gemachtes Erdbeereis. Das Eis ist vorbereitet und muss nur noch in den Ninja-Eismaker. Zu trinken gibt es den Orangen-Rosmarin-Drink mit Sekt oder alkoholfreiem Sekt.
 
 REZEPTE UND AUFGABEN
 `+Object.values(VIEWS).map(v=>`\n=== ${v.t} (${v.who}${v.at?', Start ca. '+v.at:''}) ===\n`+v.notes.map(n=>n.join(': ')).join('\n')+'\n'+v.cards.map(c=>{const d=DISH[c.d]||{};
@@ -543,7 +552,7 @@ render();dockDraw();
 <script>
 /* Beim Öffnen und beim Zurückkehren prüfen, ob es eine neuere Version gibt. Haken und Timer bleiben erhalten. */
 {
-const VERSION='e646e5c52a';let start=true,busy=false;
+const VERSION='e107124014';let start=true,busy=false;
 const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 if(new URLSearchParams(location.search).has('v'))history.replaceState(null,'',location.pathname+location.hash);
 const y=mem('wk.y');if(y){mem('wk.y',null);requestAnimationFrame(()=>scrollTo(0,+y))}
